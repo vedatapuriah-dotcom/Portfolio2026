@@ -1,0 +1,215 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Candy Crush</title>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Doto:wght@100..900&family=EB+Garamond&family=Inter:wght@400;700&display=swap">
+  <link rel="stylesheet" href="candy-crush.css?v=20">
+</head>
+<body>
+  <a class="back" href="index.html#work">← back</a>
+
+  <main class="project">
+    <!-- Words: same place and sizes as House of House (pinned bottom left in the black space) -->
+    <section class="words">
+      <h1>candy crush</h1>
+      <p>Candy Crush is a typeface of bold, rounded letters. Every letter has its own pair of colours, so a word looks like a handful of sweets.</p>
+      <p>A typeface usually lives on a screen. I wanted mine to be something you can hold, so I turned the story of making it into a game, played like a level of Candy Crush.</p>
+      <p>The game is a jar of letters and candies, cut into 16 jigsaw pieces. Put the jar together, then flip any piece: the back is a card from my design journey, numbered 01 to 16.</p>
+      <p>Every card ends with a &ldquo;Next :&rdquo; hint that points to the one after it. Follow the clues and you live the process in order: picking my best five letters, finding the winner &lsquo;m&rsquo;, stripping it to one line and building it back up, mistaking my letters for fish, then seeing candy, popping them into a jar, shaking and squishing until it is a sugar crush.</p>
+      <p>The cards are colour coded into four flavours, four cards each. Recipe is the process, sour is the difficulties, sweet is what I enjoyed, and sweet &amp; sour is what clicked. Collect all four and Level 1 is complete.</p>
+    </section>
+
+    <!-- The mosaic. Each .row is a CSS grid; each .tile holds one picture. Small captions sit between the groups. -->
+    <section class="mosaic" aria-label="Candy Crush project">
+      <div class="row row-1 studio shape-wide">
+        <img class="tile" src="candy-crush/studio/pieces.webp" width="2400" height="1722" alt="Puzzle pieces on a white wall" loading="lazy">
+      </div>
+
+
+      <div class="row row-2 studio">
+        <img class="tile" src="candy-crush/studio/jar-wall.webp" width="1850" height="2400" alt="The finished jar puzzle on a white wall" loading="lazy">
+        <div class="tile cell"><img class="sticker" src="candy-crush/stickers/candy-pink-cutout.webp" alt="Sugar Crush! pink candy sticker" loading="lazy"></div>
+      </div>
+
+      <div class="flavour blue">
+        <div class="flavour-head" aria-hidden="true"></div>
+        <div class="flavour-cards">
+          <img class="tile" src="candy-crush/cards/card-02.webp" width="900" height="1200" alt="Card 02, recipe" loading="lazy">
+          <img class="tile" src="candy-crush/cards/card-07.webp" width="900" height="1200" alt="Card 07, recipe" loading="lazy">
+          <img class="tile" src="candy-crush/cards/card-10.webp" width="900" height="1200" alt="Card 10, recipe" loading="lazy">
+          <img class="tile" src="candy-crush/cards/card-12.webp" width="900" height="1200" alt="Card 12, recipe" loading="lazy">
+        </div>
+      </div>
+
+
+      <div class="row row-1">
+        <video class="tile" src="candy-crush/typeface-blocks.mp4" poster="candy-crush/typeface-blocks-poster.webp" width="1524" height="1272" autoplay muted loop playsinline preload="metadata" aria-label="The Candy Crush alphabet, A to Z, building block by block"></video>
+      </div>
+
+      <div class="row row-1 studio shape-wide">
+        <img class="tile" src="candy-crush/studio/two-pieces.webp" width="2100" height="1600" alt="Two puzzle pieces side by side" loading="lazy">
+      </div>
+
+      <div class="row row-2 studio">
+        <div class="tile cell"><img class="sticker" src="candy-crush/stickers/candy-maroon-cutout.webp" alt="Sugar Crush! chocolate candy sticker" loading="lazy"></div>
+        <img class="tile" src="candy-crush/studio/piece-lift.webp" width="2080" height="2400" alt="One puzzle piece lifted off the wall" loading="lazy">
+      </div>
+
+
+      <div class="flavour pink">
+        <div class="flavour-head" aria-hidden="true"></div>
+        <div class="flavour-cards">
+          <img class="tile" src="candy-crush/cards/card-04.webp" width="900" height="1200" alt="Card 04, sour" loading="lazy">
+          <img class="tile" src="candy-crush/cards/card-05.webp" width="900" height="1200" alt="Card 05, sour" loading="lazy">
+          <img class="tile" src="candy-crush/cards/card-06.webp" width="900" height="1200" alt="Card 06, sour" loading="lazy">
+          <img class="tile" src="candy-crush/cards/card-15.webp" width="900" height="1200" alt="Card 15, sour" loading="lazy">
+        </div>
+      </div>
+
+
+      <div class="row row-2 studio">
+        <img class="tile" src="candy-crush/studio/jar-progress.webp" width="2182" height="2400" alt="The jar puzzle half assembled" loading="lazy">
+        <img class="tile" src="candy-crush/studio/cards-angle.webp" width="2293" height="2400" alt="All 16 cards laid out" loading="lazy">
+      </div>
+
+      <div class="flavour yellow">
+        <div class="flavour-head" aria-hidden="true"></div>
+        <div class="flavour-cards">
+          <img class="tile" src="candy-crush/cards/card-01.webp" width="900" height="1200" alt="Card 01, sweet" loading="lazy">
+          <img class="tile" src="candy-crush/cards/card-11.webp" width="900" height="1200" alt="Card 11, sweet" loading="lazy">
+          <img class="tile" src="candy-crush/cards/card-14.webp" width="900" height="1200" alt="Card 14, sweet" loading="lazy">
+          <img class="tile" src="candy-crush/cards/card-16.webp" width="900" height="1200" alt="Card 16, sweet" loading="lazy">
+        </div>
+      </div>
+
+
+      <!-- The jar puzzle: 16 pieces in a 4 x 4 grid. Each piece has a front (the jar) and a back (its timeline card). -->
+      <div class="puzzle" id="puzzle">
+        <div class="piece" role="button" tabindex="0" aria-pressed="false" aria-label="Puzzle piece 1, click to flip">
+          <span class="piece-inner">
+            <img class="face face-front" src="candy-crush/puzzle/front-01.webp" alt="" width="600" height="800">
+            <img class="face face-back" src="candy-crush/puzzle/back-01.webp" alt="Card 1" width="600" height="800" loading="lazy">
+          </span>
+        </div>
+        <div class="piece" role="button" tabindex="0" aria-pressed="false" aria-label="Puzzle piece 2, click to flip">
+          <span class="piece-inner">
+            <img class="face face-front" src="candy-crush/puzzle/front-02.webp" alt="" width="600" height="800">
+            <img class="face face-back" src="candy-crush/puzzle/back-02.webp" alt="Card 2" width="600" height="800" loading="lazy">
+          </span>
+        </div>
+        <div class="piece" role="button" tabindex="0" aria-pressed="false" aria-label="Puzzle piece 3, click to flip">
+          <span class="piece-inner">
+            <img class="face face-front" src="candy-crush/puzzle/front-03.webp" alt="" width="600" height="800">
+            <img class="face face-back" src="candy-crush/puzzle/back-03.webp" alt="Card 3" width="600" height="800" loading="lazy">
+          </span>
+        </div>
+        <div class="piece" role="button" tabindex="0" aria-pressed="false" aria-label="Puzzle piece 4, click to flip">
+          <span class="piece-inner">
+            <img class="face face-front" src="candy-crush/puzzle/front-04.webp" alt="" width="600" height="800">
+            <img class="face face-back" src="candy-crush/puzzle/back-04.webp" alt="Card 4" width="600" height="800" loading="lazy">
+          </span>
+        </div>
+        <div class="piece" role="button" tabindex="0" aria-pressed="false" aria-label="Puzzle piece 5, click to flip">
+          <span class="piece-inner">
+            <img class="face face-front" src="candy-crush/puzzle/front-05.webp" alt="" width="600" height="800">
+            <img class="face face-back" src="candy-crush/puzzle/back-05.webp" alt="Card 5" width="600" height="800" loading="lazy">
+          </span>
+        </div>
+        <div class="piece" role="button" tabindex="0" aria-pressed="false" aria-label="Puzzle piece 6, click to flip">
+          <span class="piece-inner">
+            <img class="face face-front" src="candy-crush/puzzle/front-06.webp" alt="" width="600" height="800">
+            <img class="face face-back" src="candy-crush/puzzle/back-06.webp" alt="Card 6" width="600" height="800" loading="lazy">
+          </span>
+        </div>
+        <div class="piece" role="button" tabindex="0" aria-pressed="false" aria-label="Puzzle piece 7, click to flip">
+          <span class="piece-inner">
+            <img class="face face-front" src="candy-crush/puzzle/front-07.webp" alt="" width="600" height="800">
+            <img class="face face-back" src="candy-crush/puzzle/back-07.webp" alt="Card 7" width="600" height="800" loading="lazy">
+          </span>
+        </div>
+        <div class="piece" role="button" tabindex="0" aria-pressed="false" aria-label="Puzzle piece 8, click to flip">
+          <span class="piece-inner">
+            <img class="face face-front" src="candy-crush/puzzle/front-08.webp" alt="" width="600" height="800">
+            <img class="face face-back" src="candy-crush/puzzle/back-08.webp" alt="Card 8" width="600" height="800" loading="lazy">
+          </span>
+        </div>
+        <div class="piece" role="button" tabindex="0" aria-pressed="false" aria-label="Puzzle piece 9, click to flip">
+          <span class="piece-inner">
+            <img class="face face-front" src="candy-crush/puzzle/front-09.webp" alt="" width="600" height="800">
+            <img class="face face-back" src="candy-crush/puzzle/back-09.webp" alt="Card 9" width="600" height="800" loading="lazy">
+          </span>
+        </div>
+        <div class="piece" role="button" tabindex="0" aria-pressed="false" aria-label="Puzzle piece 10, click to flip">
+          <span class="piece-inner">
+            <img class="face face-front" src="candy-crush/puzzle/front-10.webp" alt="" width="600" height="800">
+            <img class="face face-back" src="candy-crush/puzzle/back-10.webp" alt="Card 10" width="600" height="800" loading="lazy">
+          </span>
+        </div>
+        <div class="piece" role="button" tabindex="0" aria-pressed="false" aria-label="Puzzle piece 11, click to flip">
+          <span class="piece-inner">
+            <img class="face face-front" src="candy-crush/puzzle/front-11.webp" alt="" width="600" height="800">
+            <img class="face face-back" src="candy-crush/puzzle/back-11.webp" alt="Card 11" width="600" height="800" loading="lazy">
+          </span>
+        </div>
+        <div class="piece" role="button" tabindex="0" aria-pressed="false" aria-label="Puzzle piece 12, click to flip">
+          <span class="piece-inner">
+            <img class="face face-front" src="candy-crush/puzzle/front-12.webp" alt="" width="600" height="800">
+            <img class="face face-back" src="candy-crush/puzzle/back-12.webp" alt="Card 12" width="600" height="800" loading="lazy">
+          </span>
+        </div>
+        <div class="piece" role="button" tabindex="0" aria-pressed="false" aria-label="Puzzle piece 13, click to flip">
+          <span class="piece-inner">
+            <img class="face face-front" src="candy-crush/puzzle/front-13.webp" alt="" width="600" height="800">
+            <img class="face face-back" src="candy-crush/puzzle/back-13.webp" alt="Card 13" width="600" height="800" loading="lazy">
+          </span>
+        </div>
+        <div class="piece" role="button" tabindex="0" aria-pressed="false" aria-label="Puzzle piece 14, click to flip">
+          <span class="piece-inner">
+            <img class="face face-front" src="candy-crush/puzzle/front-14.webp" alt="" width="600" height="800">
+            <img class="face face-back" src="candy-crush/puzzle/back-14.webp" alt="Card 14" width="600" height="800" loading="lazy">
+          </span>
+        </div>
+        <div class="piece" role="button" tabindex="0" aria-pressed="false" aria-label="Puzzle piece 15, click to flip">
+          <span class="piece-inner">
+            <img class="face face-front" src="candy-crush/puzzle/front-15.webp" alt="" width="600" height="800">
+            <img class="face face-back" src="candy-crush/puzzle/back-15.webp" alt="Card 15" width="600" height="800" loading="lazy">
+          </span>
+        </div>
+        <div class="piece" role="button" tabindex="0" aria-pressed="false" aria-label="Puzzle piece 16, click to flip">
+          <span class="piece-inner">
+            <img class="face face-front" src="candy-crush/puzzle/front-16.webp" alt="" width="600" height="800">
+            <img class="face face-back" src="candy-crush/puzzle/back-16.webp" alt="Card 16" width="600" height="800" loading="lazy">
+          </span>
+        </div>
+      </div>
+      <button class="flip-all" id="flip-all" type="button">flip all</button>
+
+          <!-- ====== The recipe: 16 cards in four colour-coded groups of four (same colours as the cards) ====== -->
+
+      <div class="flavour green">
+        <div class="flavour-head" aria-hidden="true"></div>
+        <div class="flavour-cards">
+          <img class="tile" src="candy-crush/cards/card-03.webp" width="900" height="1200" alt="Card 03, sweet &amp; sour" loading="lazy">
+          <img class="tile" src="candy-crush/cards/card-08.webp" width="900" height="1200" alt="Card 08, sweet &amp; sour" loading="lazy">
+          <img class="tile" src="candy-crush/cards/card-09.webp" width="900" height="1200" alt="Card 09, sweet &amp; sour" loading="lazy">
+          <img class="tile" src="candy-crush/cards/card-13.webp" width="900" height="1200" alt="Card 13, sweet &amp; sour" loading="lazy">
+        </div>
+      </div>
+
+
+      <div class="row row-1">
+        <img class="tile" src="candy-crush/one-letter.webp" width="2520" height="1272" alt="One letter in eight colour pairs" loading="lazy">
+      </div>
+
+      <div class="row row-2 studio shape-square">
+        <img class="tile" src="candy-crush/studio/jar-angle.webp" width="2288" height="2400" alt="The finished jar laid at an angle" loading="lazy">
+        <div class="tile cell"><img class="sticker" src="candy-crush/stickers/candy-blue-cutout.webp" alt="Sugar Crush! blue candy sticker" loading="lazy"></div>
+      </div>
+
+</section>
+  </main>
+  <script src="candy-crush.js?v=5"></script>
+</body>
+</html>

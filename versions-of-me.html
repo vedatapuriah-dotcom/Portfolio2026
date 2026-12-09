@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Versions of Me</title>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Doto:wght@100..900&family=EB+Garamond&family=Inter:wght@400;700&display=swap">
+  <link rel="stylesheet" href="versions-of-me.css?v=11">
+</head>
+<body>
+  <a class="back" href="index.html">← back</a>
+
+  <main class="project">
+    <section class="words">
+      <h1>versions of me</h1>
+      <p>Versions of Me is a psychological drama about the different people we become in different rooms. At work we are composed, with friends we are effortless, alone we are something else entirely. As the lines between these versions blur, the play asks one question: if every version feels real, which one is truly you?</p>
+      <p>I designed the printed side of the play: two posters, a ticket and a single fold programme. The identity is built around four personas, the corporate worker, the nerdy student, the party persona and the athlete, each with their own colour and their own mirror, set against ornate patterns. A face cut into pieces forms the question mark on the poster, so the question the play asks is the first thing you see.</p>
+      <p>The programme is a single fold. The cover asks who you want me to be, it opens into a spread about the play and its cast, and the back carries a short note to read before the lights go down. Click through to flip it open.</p>
+    </section>
+
+    <section class="viewer" id="stage" aria-roledescription="carousel">
+      <!-- slide 1: the four personas. Hover a panel to dim it and read who it is -->
+      <div class="layer" data-slides="0">
+        <div class="strip">
+          <img src="versions-of-me/personas.jpg" alt="The corporate worker, the nerdy student, the party persona and the athlete">
+          <div class="p" tabindex="0"><span>The corporate<br>worker</span></div>
+          <div class="p" tabindex="0"><span>The nerdy<br>student</span></div>
+          <div class="p" tabindex="0"><span>The party<br>persona</span></div>
+          <div class="p" tabindex="0"><span>The<br>athlete</span></div>
+        </div>
+      </div>
+      <!-- slides 2-4: the single fold, one object that flips between cover, inside spread and back -->
+      <div class="layer" data-slides="1 2 3">
+        <div class="book" id="book">
+          <div class="panel base">
+            <img class="face f" src="versions-of-me/fold-3.jpg" alt="Inside right page">
+            <img class="face b" src="versions-of-me/fold-4.jpg" alt="Back page: short note">
+          </div>
+          <div class="panel flap">
+            <img class="face f" src="versions-of-me/fold-1.jpg" alt="Front cover">
+            <img class="face b" src="versions-of-me/fold-2.jpg" alt="Inside left page">
+          </div>
+        </div>
+      </div>
+      <div class="layer" data-slides="4"><img class="single" src="versions-of-me/mock-fold-open.jpg" alt="Single fold programme opened flat, inside spread"></div>
+      <div class="layer" data-slides="5"><img class="single" src="versions-of-me/mock-fold-brochure.jpg" alt="Single fold programme: inside spread and cover with back note"></div>
+      <div class="layer" data-slides="6"><img class="single" src="versions-of-me/poster-mock-whoami3.jpg" alt="Who Am I poster held in a hand"></div>
+      <div class="layer" data-slides="7"><img class="single" src="versions-of-me/ticket-1.jpg" alt="Ticket"></div>
+      <div class="layer" data-slides="8"><img class="single" src="versions-of-me/mock-ticket-tent2.jpg" alt="Ticket standing as a folded card"></div>
+
+      <button class="circle left" id="prev" aria-label="Previous"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
+      <button class="circle right" id="next" aria-label="Next"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
+      <button class="circle expand" id="expand" aria-label="Full screen"><svg viewBox="0 0 24 24"><path d="M14 4h6v6M10 20H4v-6M20 4l-7 7M4 20l7-7"/></svg></button>
+      <span id="count">1 / 9</span>
+    </section>
+  </main>
+  <script src="versions-of-me.js?v=10"></script>
+</body>
+</html>

@@ -1,0 +1,124 @@
+* { box-sizing: border-box; margin: 0; }
+
+body { background: #000; color: #fff; font-family: Inter, system-ui, sans-serif; }
+
+/* Same "← back" link as the other project pages */
+.back {
+  position: fixed; top: 20px; left: 20px; z-index: 2;
+  padding: 8px 16px; border: 0; border-radius: 0; background: none;
+  color: #fff; font: 600 15px/20px Doto, monospace; letter-spacing: .02em;
+  text-transform: lowercase; text-decoration: none; transition: color .3s;
+}
+.back:hover, .back:focus-visible { color: #8a8a8a; outline: none; }
+
+/* Words on the left, pictures on the right: same structure as House of House */
+.project { display: flex; align-items: flex-start; justify-content: flex-end; }
+.words {
+  position: sticky; top: 0; align-self: flex-start; flex: none;
+  height: 100vh; width: clamp(280px, 31.4vw, 640px);
+  display: flex; flex-direction: column; justify-content: flex-end; padding-bottom: 6vh;
+  margin-left: clamp(20px, 2.95vw, 60px); margin-right: auto;
+}
+h1 { font-family: 'EB Garamond', Georgia, serif; font-weight: 400; font-size: clamp(26px, 2.6vw, 56px); margin-bottom: 2vw; }
+.words p { font-size: clamp(11px, .96vw, 20px); line-height: 1.3; }
+.words p + p { margin-top: 1.3em; }
+
+/* Mosaic: tight grids with a small gap, square corners */
+.mosaic { --gap: clamp(8px, 1.1vw, 16px); flex: none; width: 62.5vw; padding-top: var(--gap); }
+.row { display: grid; gap: var(--gap); margin-bottom: var(--gap); }
+.row-1 { grid-template-columns: 1fr; }
+.row-2 { grid-template-columns: 1fr 1fr; }
+.row-3 { grid-template-columns: 1fr 1fr 1fr; }
+
+.tile { display: block; width: 100%; height: auto; border: 0; border-radius: 0; background: #111; }
+.tile.wide { aspect-ratio: 16 / 9; }
+.row.studio { align-items: stretch; }
+.row.studio .tile { aspect-ratio: 4 / 5; object-fit: cover; background: #ececea; }
+.row.studio.shape-wide .tile { aspect-ratio: 16 / 10; }
+.row.studio.shape-square .tile { aspect-ratio: 1 / 1; }
+   /* studio pictures have different shapes: centre them in the row */   /* the animation frame */
+
+/* Small serif captions between groups */
+.caption { text-align: center; margin: 56px 0 18px; font-family: 'EB Garamond', Georgia, serif;
+           font-size: 14px; letter-spacing: .06em; text-transform: uppercase; color: #cfcfcf; }
+
+/* Phones: one picture per line */
+@media (max-width: 900px) {
+  .project { flex-direction: column; }
+  .words { position: static; height: auto; width: auto; max-width: 620px; padding: 90px 20px 32px; margin: 0; }
+  .mosaic { width: 100%; }
+}
+@media (max-width: 700px) {
+  .row-2, .row-3 { grid-template-columns: 1fr; }
+}
+
+/* ---------- The flip puzzle ---------- */
+/* A 4 x 4 grid with no gaps, so the pieces join up into one jar. The width is capped so the whole jar fits in the window. */
+.puzzle { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0;
+          width: min(100%, calc(82vh * 3 / 4)); margin: 0 auto; }
+
+/* A piece is a plain <div>. A "3 : 4 box" (zero height + bottom padding of 133.33% of the width) keeps its proportions in every browser. */
+.piece { display: block; width: 100%; min-width: 0; cursor: pointer; outline-offset: -3px; }
+.piece-inner { position: relative; display: block; width: 100%; height: 0; padding-bottom: 133.3333%; }
+
+/* Both faces sit exactly on top of each other and always fill the piece edge to edge. */
+.face { position: absolute; top: 0; left: 0; width: 100%; height: 100%; display: block;
+        transition: opacity 0s linear calc(.3s + var(--d, 0s)); }
+.face-back { opacity: 0; }
+.piece.flipped .face-back  { opacity: 1; }
+.piece.flipped .face-front { opacity: 0; }
+
+/* The flip: the piece squeezes to a line and opens again; halfway through, the picture swaps. It is plain 2D, so nothing is ever left squashed. */
+@keyframes turn { 0% { transform: scaleX(1); } 50% { transform: scaleX(0); } 100% { transform: scaleX(1); } }
+.piece.turning .piece-inner { animation: turn .6s ease-in-out var(--d, 0s); }
+
+.flip-all { display: block; margin: 28px auto 0; padding: 8px 18px; background: none; border: 0; cursor: pointer;
+            color: #fff; font: 600 15px/20px Doto, monospace; text-transform: lowercase; transition: color .3s; }
+.flip-all:hover { color: #8a8a8a; }
+
+/* ---------- Recipe, hints, level and sticker tiles (same colours as the cards) ---------- */
+.row-5 { grid-template-columns: repeat(5, 1fr); }
+
+.panel { padding: clamp(20px, 3vw, 52px); display: flex; flex-direction: column; justify-content: flex-end; gap: .9em; }
+.panel p { font-size: clamp(12px, 1.05vw, 18px); line-height: 1.45; }
+.panel .kicker { font: 700 clamp(11px, .9vw, 15px)/1.3 Doto, monospace; letter-spacing: .04em; text-transform: uppercase; }
+.panel .big { font: 700 clamp(22px, 2.5vw, 44px)/1.1 Doto, monospace; }
+.panel .nums { font: 600 clamp(11px, .9vw, 15px)/1.3 Doto, monospace; letter-spacing: .04em; opacity: .85; }
+.panel.blue   { background: #0dc3f4; color: #000; }
+.panel.pink   { background: #ed1a5a; color: #fff; }
+.panel.yellow { background: #feef66; color: #000; }
+.panel.green  { background: #73c276; color: #000; }
+.panel.black  { background: #000; color: #fff; padding-left: 0; padding-right: 0; }
+.flavours .panel { aspect-ratio: 1 / 1; }
+
+/* The three stickers in one line. They are transparent, so they sit straight on the black page. */
+.stickers { display: grid; grid-template-columns: repeat(3, 1fr); gap: calc(var(--gap) * 2); align-items: center; padding: calc(var(--gap) * 2) 0 calc(var(--gap) * 3); }
+.sticker { display: block; width: 100%; height: auto; background: none; border-radius: 0; }
+
+/* A flavour group: a bar in the group colour, then its four cards in a row. The colours are the exact hex codes of the cards. */
+.flavour { margin-bottom: calc(var(--gap) * 2); }
+.flavour-head { display: flex; justify-content: space-between; align-items: baseline; margin: 0 0 var(--gap); height: 14px; }
+.flavour.blue   .flavour-head { background: #0dc3f4; color: #000; }
+.flavour.pink   .flavour-head { background: #ed1a5a; color: #fff; }
+.flavour.yellow .flavour-head { background: #feef66; color: #000; }
+.flavour.green  .flavour-head { background: #73c276; color: #000; }
+.flavour-cards { display: grid; grid-template-columns: repeat(4, 1fr); gap: var(--gap); }
+
+@media (max-width: 700px) {
+  .row-5 { grid-template-columns: repeat(2, 1fr); }
+  .flavours .panel { aspect-ratio: auto; }
+  .stickers { grid-template-columns: 1fr; }
+  .flavour-cards { grid-template-columns: repeat(2, 1fr); }
+}
+
+/* Scattered stickers: one transparent sticker on the black page, pushed to one side. Or a sticker in a square cell beside a picture. */
+.solo { padding: calc(var(--gap) * 2) 0 calc(var(--gap) * 3); display: flex; }
+.solo.left { justify-content: flex-start; padding-left: 6%; }
+.solo.right { justify-content: flex-end; padding-right: 6%; }
+.solo .sticker { width: 38%; }
+.cell { display: flex; align-items: center; justify-content: center; background: transparent !important; }
+.cell .sticker { width: 70%; }
+
+/* The sticker sits beside a picture. It turns a little as the page scrolls and as the cursor moves around it (candy-crush.js sets the variables). */
+.cell .sticker { transform: translate(var(--mx, 0px), var(--my, 0px)) rotate(calc(var(--turn, 0deg) + var(--scroll, 0deg))); transition: transform .35s cubic-bezier(.34, 1.56, .64, 1); }
+@media (prefers-reduced-motion: reduce) { .cell .sticker { transform: none; transition: none; } }

@@ -1,0 +1,78 @@
+/* ---------- the book viewer ---------- */
+.bv-viewer { position: fixed; inset: 0; z-index: 30; display: none; place-items: center; background: rgba(24,22,20,.82); opacity: 0; transition: opacity .35s; }
+.bv-viewer.bv-on { display: grid; }
+.bv-viewer.bv-show { opacity: 1; }
+.bv-close { position: absolute; top: 18px; right: 22px; border: 0; background: none; color: #fff; cursor: pointer;
+  font: 600 15px/20px Doto, monospace; letter-spacing: .02em; text-transform: lowercase; padding: 8px 16px; transition: color .3s; }
+.bv-close:hover { color: #aaa; }
+.bv-close:focus, .bv-nav:focus { outline: none; } .bv-close:focus-visible, .bv-nav:focus-visible { outline: 2px solid #fff; }
+.bv-count { position: absolute; bottom: 18px; left: 0; right: 0; text-align: center; color: #e8e6df;
+  font: 600 14px/20px Doto, monospace; letter-spacing: .06em; }
+.bv-nav { position: absolute; top: 50%; width: 56px; height: 56px; margin-top: -28px; border: 0; border-radius: 50%; cursor: pointer;
+  background: rgba(255,255,255,.14); color: #fff; font: 600 22px/56px Doto, monospace; transition: background .25s, opacity .25s; }
+.bv-nav:hover { background: rgba(255,255,255,.26); }
+.bv-nav[disabled] { opacity: .25; pointer-events: none; }
+.bv-nav.bv-prev { left: max(10px, 2vw); } .bv-nav.bv-next { right: max(10px, 2vw); }
+
+.bv-stage { --ph: min(76vh, 57vw); --pw: calc(var(--ph) * var(--ar, .8)); position: relative; width: calc(var(--pw) * 2); height: var(--ph);
+  perspective: 4600px; transition: transform .9s cubic-bezier(.5,.05,.2,1); }
+.bv-stage.bv-closed { transform: translateX(calc(var(--pw) * -.5)); }
+.bv-stage.bv-ended  { transform: translateX(calc(var(--pw) *  .5)); }
+.bv-rest { position: absolute; top: 0; left: 50%; width: var(--pw); height: var(--ph); }
+/* the felt hinge and the ring */
+.bv-spine { display: none; position: absolute; top: 0; bottom: 0; left: calc(50% - var(--pw) * .018); width: calc(var(--pw) * .036); background: #15120f; border-radius: 3px;
+  box-shadow: 0 1px 4px rgba(0,0,0,.4); }
+.bv-sheets { position: absolute; inset: 0; transform-style: preserve-3d; }
+/* each leaf sits a hair in front of the one under it, so overlapping leaves never fight for the same depth while turning */
+.bv-sheet { position: absolute; top: 0; left: 50%; width: var(--pw); height: var(--ph); transform-origin: 0 50%; transform-style: preserve-3d;
+  transform: translateZ(var(--zu, 0px)) rotateY(0deg); transition: transform 1.2s cubic-bezier(.37,0,.63,1); will-change: transform; }
+.bv-sheet.bv-flipped { transform: translateZ(var(--zf, 0px)) rotateY(-180deg); }
+.bv-face { position: absolute; inset: 0; -webkit-transform: translateZ(0); backface-visibility: hidden; -webkit-backface-visibility: hidden; overflow: hidden; border-radius: 2px 5px 5px 2px;
+  box-shadow: 0 3px 12px rgba(0,0,0,.25); background: #1a1714; }
+.bv-face img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.bv-art { position: absolute; top: 0; bottom: 0; left: 17%; right: 0; overflow: hidden; }
+.bv-art.bv-full { left: 0; }
+.bv-art.bv-artr { left: 0; right: 17%; }
+.bv-strip { position: absolute; top: 0; bottom: 0; left: 0; width: 17%; background-color: #15120f; box-shadow: inset -6px 0 8px -6px rgba(0,0,0,.6); z-index: 2; }
+.bv-strip.bv-r { left: auto; right: 0; box-shadow: inset 6px 0 8px -6px rgba(0,0,0,.6); }
+.bv-face.bv-back { transform: rotateY(180deg); border-radius: 5px 2px 2px 5px; }
+.bv-face::after { content: ""; position: absolute; inset: 0; pointer-events: none; z-index: 3; background: linear-gradient(90deg, rgba(0,0,0,.28), rgba(0,0,0,0) 9%); }
+.bv-face.bv-back::after { background: linear-gradient(270deg, rgba(0,0,0,.28), rgba(0,0,0,0) 9%); }
+.bv-felt-back { background-color: #1a1714; background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3'/><feColorMatrix values='0 0 0 0 .5  0 0 0 0 .45  0 0 0 0 .4  0 0 0 .22 0'/></filter><rect width='160' height='160' filter='url(%23n)'/></svg>"); }
+/* the binding rings: three silver loops. Each one goes through a punched hole in the left page and one in the right page and arches over the gutter, like a real ring-bound felt book */
+.bv-rings { position: absolute; inset: 0; z-index: 500; pointer-events: none; }
+.bv-rg { position: absolute; left: 50%; width: 0; height: 0; }
+.bv-rg:nth-child(1) { top: 24%; } .bv-rg:nth-child(2) { top: 50%; } .bv-rg:nth-child(3) { top: 76%; }
+.bv-rg::before, .bv-rg::after { content: ""; position: absolute; width: calc(var(--ph) * .02); height: calc(var(--ph) * .03); top: calc(var(--ph) * -.015); border-radius: 50%;
+  background: #060504; box-shadow: inset 1px 2px 3px rgba(0,0,0,.9), 0 0 0 1px rgba(255,255,255,.12); }
+.bv-rg::before { left: calc(var(--ph) * -.043); }
+.bv-rg::after  { left: calc(var(--ph) * .023); }
+.bv-rg b { position: absolute; left: calc(var(--ph) * -.033); width: calc(var(--ph) * .066); height: calc(var(--ph) * .036); top: calc(var(--ph) * -.036); box-sizing: border-box;
+  border: calc(var(--ph) * .0095) solid #c9ccd2; border-bottom: 0; border-radius: 50% 50% 0 0 / 100% 100% 0 0; z-index: 2;
+  box-shadow: inset 0 calc(var(--ph) * .0025) 0 rgba(255,255,255,.85); filter: drop-shadow(0 calc(var(--ph) * .004) calc(var(--ph) * .004) rgba(0,0,0,.55)); }
+/* with the book closed or at its end, only one page has holes */
+.bv-closed .bv-rg::before { display: none; } .bv-closed .bv-rg b { clip-path: inset(-30% -30% -30% 50%); }
+.bv-ended .bv-rg::after { display: none; } .bv-ended .bv-rg b { clip-path: inset(-30% 50% -30% -30%); }
+.bv-hit { position: absolute; top: 0; bottom: 0; width: 50%; z-index: 600; cursor: pointer; }
+.bv-hit.bv-l { left: 0; } .bv-hit.bv-r { right: 0; }
+.bv-hit[hidden] { display: none; }
+@media (max-width: 700px) { .bv-nav { display: none; } .bv-stage { --ph: min(70vh, 56vw); } }
+@media (prefers-reduced-motion: reduce) { .bv-sheet, .bv-stage { transition-duration: .01s; } }
+
+/* clickable books on the shelf picture */
+.bk { position: absolute; background: none; border: 0; padding: 0; cursor: pointer; border-radius: 2px;
+  transition: transform .35s cubic-bezier(.2,.8,.2,1); }
+.bk::after { content: ""; position: absolute; inset: -6px; border-radius: 6px; }
+.bk:hover, .bk:focus-visible { transform: translateY(-1.2%); outline: none; }
+.bk:focus-visible { box-shadow: 0 0 0 2px rgba(255,255,255,.8); }
+
+/* so it feels like a real book: a soft shadow in the gutter and the edges of the stacked pages */
+.bv-sheet .bv-front { box-shadow: 1px 0 0 #e4dfd3, 2px 1px 0 #c9c3b4, 3px 2px 0 #aaa394, 0 4px 14px rgba(0,0,0,.28); }
+.bv-face::after { background: linear-gradient(90deg, rgba(0,0,0,.2), rgba(0,0,0,.06) 4%, rgba(0,0,0,0) 12%); }
+.bv-face.bv-back::after { background: linear-gradient(270deg, rgba(0,0,0,.2), rgba(0,0,0,.06) 4%, rgba(0,0,0,0) 12%); }
+
+/* the rainbow storybook: softer shadows so the pages look light, not heavy */
+.bv-story .bv-face { box-shadow: 0 2px 8px rgba(0,0,0,.09); }
+.bv-story .bv-sheet .bv-front { box-shadow: 0 2px 8px rgba(0,0,0,.09); }
+.bv-story .bv-face::after { background: linear-gradient(90deg, rgba(0,0,0,.09), rgba(0,0,0,0) 7%); }
+.bv-story .bv-face.bv-back::after { background: linear-gradient(270deg, rgba(0,0,0,.09), rgba(0,0,0,0) 7%); }

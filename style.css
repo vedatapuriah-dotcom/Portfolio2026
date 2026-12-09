@@ -1,0 +1,421 @@
+/* ---------- Base ---------- */
+* { box-sizing: border-box; }
+body { margin: 0; min-height: 100%; font-family: Arial, sans-serif; font-size: 14px; line-height: 20px; color: #333; }
+img { max-width: 100%; vertical-align: middle; display: inline-block; border: 0; }
+.home { background: var(--page); overflow-x: hidden; }
+
+:root { --page: #fffaf6; }  /* page colour */
+
+/* ---------- Menu ---------- */
+.menu { position: absolute; top: 0; left: 0; right: 0; z-index: 20; display: flex; justify-content: flex-end;
+  flex-wrap: wrap; gap: 24px; padding: 28px 4vw 0; pointer-events: none; }
+.button { pointer-events: auto; display: inline-block; padding: 10px 20px; border: 0; border-radius: 22px;
+  background: #e7e6dd; color: #6a645d; font: 15px/20px "Varela Round", sans-serif; text-decoration: none;
+  cursor: pointer; box-shadow: 3px 3px 7px rgba(0,0,0,.2); }
+
+/* ---------- Menu text: dotted (dot-matrix) type, no glass ---------- */
+:root { --dot-font: "Doto", monospace; --dot-ink: #000; --dot-size: clamp(1.3rem, 2.4vw, 2.2rem); }
+.menu .button { position: relative; border: 0; border-radius: 0; background: none;
+  box-shadow: none; -webkit-backdrop-filter: none; backdrop-filter: none;
+  font-family: var(--dot-font); font-weight: 600; letter-spacing: .02em; text-transform: lowercase;
+  color: var(--dot-ink); text-decoration: none; transition: color .3s; }
+.menu .button:hover, .menu .button:focus-visible { color: #8a8a8a; outline: none; }
+.lamp-on .menu .button { color: #fff; }
+.lamp-on .menu .button:hover, .lamp-on .menu .button:focus-visible { color: #8a8a8a; }
+
+/* ---------- Pinboard scene ----------
+   The stage is a 992 x 880 drawing. Each item gets --x, --y (position) and --w (width)
+   in those units, and they turn into percentages, so it scales to any screen. */
+.hero { position: relative; }
+.stage { position: relative; margin: 0 auto; aspect-ratio: 992 / 880; container-type: inline-size;
+  /* full width on small screens; never smaller than the Webflow size (992px) on laptops */
+  width: min(100%, max(992px, calc(100vh * 992 / 880))); }
+.item { position: absolute; display: block; max-width: none;
+  left: calc(var(--x) / 992 * 100%); top: calc(var(--y) / 880 * 100%);
+  width: calc(var(--w) / 992 * 100%); height: auto; }
+
+.board    { --x: 134; --y: 142; --w: 816; aspect-ratio: 816 / 546; }
+.lamp     { --x: -43; --y: 11;  --w: 447; aspect-ratio: 447 / 702; z-index: 1; cursor: pointer; }
+.polaroid { --x: 463; --y: 316; --w: 119; z-index: 3; cursor: pointer; }
+/* Board magnets (drag them around) */
+.mg-pixel     { --x: 432; --y: 236; --w: 52; }
+.mg-swatch    { --x: 219; --y: 310; --w: 74; }
+.mg-cap       { --x: 733; --y: 310; --w: 57; }
+.mg-croissant { --x: 375; --y: 392; --w: 62; }
+.mg-guava     { --x: 651; --y: 505; --w: 47; }
+.mg-hoh       { --x: 457; --y: 475; --w: 60; }
+.mg-marine    { --x: 362; --y: 484; --w: 41.1; }
+.mg-candy     { --x: 537; --y: 236; --w: 66; }
+.mg-fries     { --x: 562; --y: 506; --w: 42; }
+.mg-somehow   { --x: 629; --y: 234; --w: 122; }
+.mg-boarding  { --x: 681; --y: 390; --w: 213; }
+.mg-note      { --x: 305; --y: 228; --w: 97.6; }
+.mg-chai      { --x: 592; --y: 385; --w: 56; }
+.mg { will-change: translate; }  /* the soft shadow is part of each picture, so nothing is redrawn while it moves */
+.bag      { --x: 41;  --y: 444; --w: 337; z-index: 5; cursor: pointer; }
+[data-magnet] { z-index: 4; cursor: grab; touch-action: none; }
+/* the small magnets slide OVER the big pieces (note, swatch strip, somehow sticker, boarding pass) */
+.mg-pixel, .mg-croissant, .mg-hoh, .mg-cap, .mg-guava, .mg-marine, .mg-candy, .mg-fries { z-index: 5; }
+[data-href] { cursor: pointer; }  /* magnets that open a project */
+
+/* Lamp light. It starts at the shade's opening and spreads down onto the board, like a real lamp.
+   Every gradient follows a gaussian-style falloff and is fully transparent before its box ends (no clip-path, no cut edges),
+   and the colour is the warm gold you see inside the shade. All of it sits BEHIND the lamp (z-index 0 < lamp 1) except the rim. */
+.lamp-glow, .lamp-core, .lamp-wash, .lamp-rim { opacity: 0; pointer-events: none; mix-blend-mode: screen; transition: opacity 1.4s cubic-bezier(.4,0,.2,1); z-index: 0; }
+/* wide soft pool of light under the shade; it only begins at the opening (mask), so nothing glows above it */
+.lamp-glow { --x: 98; --y: 150; --w: 280; aspect-ratio: 280 / 460; filter: blur(2.2cqw);
+  -webkit-mask-image: linear-gradient(to bottom, transparent 4%, #000 20%); mask-image: linear-gradient(to bottom, transparent 4%, #000 20%);
+  background-image: radial-gradient(ellipse 50% 84% at 50% 16%, rgba(255,196,104,0.340) 0%, rgba(255,196,104,0.323) 12%, rgba(255,196,104,0.274) 25%, rgba(255,196,104,0.205) 38%, rgba(255,196,104,0.134) 50%, rgba(255,196,104,0.074) 62%, rgba(255,196,104,0.032) 75%, rgba(255,196,104,0.010) 88%, rgba(255,196,104,0.000) 100%); }
+/* brighter, tighter part of the beam just under the opening */
+.lamp-core { --x: 158; --y: 178; --w: 160; aspect-ratio: 160 / 170; filter: blur(1.6cqw);
+  -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 30%); mask-image: linear-gradient(to bottom, transparent 0, #000 30%);
+  background-image: radial-gradient(ellipse 50% 88% at 50% 12%, rgba(255,214,140,0.500) 0%, rgba(255,214,140,0.475) 12%, rgba(255,214,140,0.403) 25%, rgba(255,214,140,0.302) 38%, rgba(255,214,140,0.197) 50%, rgba(255,214,140,0.108) 62%, rgba(255,214,140,0.048) 75%, rgba(255,214,140,0.014) 88%, rgba(255,214,140,0.000) 100%); }
+/* the same light falling on the pinboard. Its box is NOT the board's rectangle: it is centred on the opening and fades to nothing before any side, so no square can show */
+.lamp-wash { --x: 28; --y: 90; --w: 420; aspect-ratio: 420 / 560; filter: blur(1.5cqw);
+  -webkit-mask-image: linear-gradient(to bottom, transparent 12%, #000 28%); mask-image: linear-gradient(to bottom, transparent 12%, #000 28%);
+  background-image: radial-gradient(ellipse 50% 50% at 50% 18%, rgba(255,196,104,0.220) 0%, rgba(255,196,104,0.213) 10%, rgba(255,196,104,0.192) 20%, rgba(255,196,104,0.160) 30%, rgba(255,196,104,0.123) 40%, rgba(255,196,104,0.086) 50%, rgba(255,196,104,0.055) 60%, rgba(255,196,104,0.030) 70%, rgba(255,196,104,0.014) 80%, rgba(255,196,104,0.004) 90%, rgba(255,196,104,0.000) 100%); }
+/* the gold inside the shade, lit up */
+.lamp-rim { --x: 172; --y: 177; --w: 132; aspect-ratio: 132 / 16; z-index: 2; filter: blur(.5cqw); border-radius: 50%;
+  background: radial-gradient(ellipse closest-side at 50% 50%, rgba(255,226,160,.62) 0, rgba(255,200,110,.38) 60%, rgba(255,190,100,0) 100%); }
+
+/* items that pop out of the bag */
+.rhode   { --x: 86;  --y: 504; --w: 150; z-index: 7; }
+.airpods { --x: 201; --y: 537; --w: 85;  z-index: 7; }
+/* Shelf: its plank sits under the pinboard's bottom right corner (plank x 603-1030, top edge y 679), the two books standing on it */
+.shelf-home { --x: 603; --y: 514; --w: 440; aspect-ratio: 2106 / 1362; z-index: 6; }
+.shelf-home > img { width: 100%; height: auto; display: block; pointer-events: none; user-select: none; -webkit-user-drag: none; }
+.shelf-home .felt  { left: 48.5%; top: 11.0%; width: 6.7%; height: 47.4%; }
+.shelf-home .story { left: 55.4%; top: 2.2%;  width: 3.0%; height: 56.2%; }
+/* Pen: lies tilted across the bottom-right corner of the board, half on it and half off. On hover it tilts further and grows a little, springing back when the mouse leaves. */
+.pen { --x: 886; --y: 560; --w: 13.5; aspect-ratio: 34 / 340; z-index: 6; cursor: pointer; transform-origin: 50% 50%;
+  transform: rotate(24deg); filter: drop-shadow(2px 5px 5px rgba(0,0,0,.28));
+  transition: transform .6s cubic-bezier(.34, 1.56, .64, 1); }
+.pen svg { display: block; width: 100%; height: 100%; }
+.pen:hover { transform: rotate(41deg) scale(1.1); }
+/* Pen hidden for now (markup kept in index.html). To bring it back, delete the next line. */
+.pen { display: none; }
+.pop { opacity: 0; pointer-events: none; }
+.pop.show { opacity: 1; translate: 0 -2cqw; animation: pop .25s cubic-bezier(.34,1.56,.64,1); }
+/* second click: the same animation played backwards, then the items disappear */
+.pop.hide { opacity: 1; animation: pop .25s cubic-bezier(.34,1.56,.64,1) reverse both; }
+@keyframes pop { from { translate: 0 0; } to { translate: 0 -2cqw; } }
+
+/* lamp switched on */
+.home { transition: background-color .3s; }
+.lamp-on { --page: #000000; }
+.lamp-on .lamp-glow, .lamp-on .lamp-core, .lamp-on .lamp-wash, .lamp-on .lamp-rim { opacity: 1; }
+.lamp-on .about-card { background: #000; color: #fffbf5; }
+
+/* ---------- Project cards ---------- */
+.sb-section { padding: 60px 5% 90px; line-height: 1.4; }
+
+.sb-grid { max-width: 960px; margin: 0 auto; display: flex; flex-wrap: wrap; justify-content: center; align-items: flex-start; gap: 62px; }
+.sb-card { display: block; position: relative; flex: 1 1 300px; max-width: 430px; padding: 16px 16px 14px;
+  border-radius: 20px; color: #161616; text-decoration: none; rotate: var(--tilt);
+  box-shadow: 0 12px 28px rgba(0,0,0,.22), 0 2px 4px rgba(0,0,0,.12);
+  transition: rotate .35s ease-out, scale .35s ease-out, translate .35s ease-out; }
+@media (hover: hover) { .sb-card:hover { rotate: 0deg; scale: 1.03; translate: 0 -10px; z-index: 5; } }
+/* The card lifts on hover, so an invisible border keeps the pointer inside it and stops the hover flickering at the edges */
+.sb-card::before { content: ""; position: absolute; inset: -12px; }
+/* the round View cursor replaces the arrow over the cards */
+@media (hover: hover) { .sb-card { cursor: none; } }
+.sb-card-1 { --tilt: -2.2deg; background: #cee2f5; }
+.sb-card-2 { --tilt: 1.6deg;  background: #ffe1c2; margin-top: 56px; }
+.sb-card-3 { --tilt: 1.9deg;  background: #e7e6dd; margin-top: -22px; }
+.sb-card-4 { --tilt: -1.4deg; background: #dca4aa; margin-top: 24px; }
+.sb-tape { position: absolute; top: -13px; left: 50%; z-index: 2; width: 92px; height: 26px; margin-left: -46px;
+  background: rgba(255,255,255,.55); border: 1px solid rgba(0,0,0,.06); box-shadow: 0 1px 2px rgba(0,0,0,.12); transform: rotate(-3deg); }
+.sb-tape-b { margin-left: -70px; transform: rotate(2.5deg); }
+.sb-tape-c { margin-left: -20px; transform: rotate(-1.5deg); }
+.sb-imgwrap { position: relative; display: flex; justify-content: center; align-items: center; width: 100%;
+  aspect-ratio: 16 / 10; overflow: hidden; border-radius: 20px;
+  background: rgba(255,255,255,.35) url("https://cdn.prod.website-files.com/6ad743ab98aa573705da0f26/6ad76c277595511e560847fd_376.png") center / cover repeat-y; }
+.sb-img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.sb-cat { margin-top: 18px; font-family: ui-monospace, monospace; font-size: 14px; letter-spacing: .04em; }
+.sb-title { margin: 6px 0 8px; font-size: 28px; font-weight: 700; line-height: 1.1; }
+.sb-desc { margin: 0 0 18px; font-size: 16px; line-height: 1.4; }
+.sb-open { padding-top: 12px; border-top: 1.5px dashed rgba(0,0,0,.45); font-size: 16px; text-align: right; }
+
+/* round "View" cursor */
+.sb-cursor { position: fixed; top: 0; left: 0; z-index: 10000; display: flex; justify-content: center; align-items: center;
+  width: 84px; height: 84px; margin: -42px 0 0 -42px; border-radius: 50%; background: #f2c744; color: #161616;
+  font-size: 15px; font-weight: 500; line-height: 1; pointer-events: none; scale: 0;
+  transition: scale .25s cubic-bezier(.34,1.56,.64,1); will-change: translate, scale; }
+.sb-cursor.show { scale: 1; }
+
+/* ---------- About pop-up ---------- */
+.about-overlay { position: fixed; inset: 0; z-index: 10001; display: flex; justify-content: center; align-items: center;
+  background: rgba(0,0,0,.55); opacity: 0; visibility: hidden; transition: opacity .3s ease-out, visibility .3s; }
+.about-overlay.open { opacity: 1; visibility: visible; }
+.about-card { position: relative; display: flex; flex-direction: column; gap: 16px; width: 700px; max-width: 80%;
+  min-height: min(400px, 80vh); max-height: 85vh; padding: 40px; overflow: auto; border-radius: 20px; background: #fffbf5; box-shadow: 0 20px 60px rgba(0,0,0,.3); }
+.about-flip { width: 1040px; max-width: 88%; perspective: 1600px; }
+.about-flip-inner { display: grid; position: relative; transform-style: preserve-3d; cursor: pointer;
+  transition: transform .9s cubic-bezier(.45, 0, .2, 1); }
+.about-flip-inner.flipped { transform: rotateY(180deg); }
+.about-flip .about-card { grid-area: 1 / 1; width: 100%; max-width: none; box-sizing: border-box;
+  -webkit-backface-visibility: hidden; backface-visibility: hidden; }
+.about-flip .about-back { transform: rotateY(180deg); }
+.about-overlay.open .about-flip { animation: aboutIn .95s cubic-bezier(.2, .7, .2, 1) both; }
+@keyframes aboutIn { from { transform: rotateY(-100deg) scale(.82); opacity: 0; } 60% { opacity: 1; } to { transform: rotateY(0) scale(1); opacity: 1; } }
+.lamp-on .about-back { background: #000; color: #fffbf5; }
+.about-title { margin: 0; font-size: 32px; line-height: 1.2; }
+.about-text { margin: 0; font-size: 16px; line-height: 1.5; }
+.about-close { position: absolute; top: 16px; right: 20px; width: 36px; height: 36px; padding: 0; border: 0; border-radius: 50%;
+  background: #000; color: #fff; font-size: 20px; line-height: 1; cursor: pointer; }
+
+/* ---------- Work page ---------- */
+.work { background: #fff; }
+.back { padding: 28px 5vw; }
+
+/* No round "View" cursor on touch screens */
+@media (hover: none) { .sb-cursor { display: none; } }
+
+/* ---------- Tablet ---------- */
+@media (max-width: 991px) {
+  .menu { position: static; gap: 12px; padding: 16px 20px 8px; }
+  .sb-section { padding: 48px 28px 72px; }
+  .sb-grid { gap: 48px 28px; }
+  .sb-card { flex: 1 1 280px; }
+}
+
+/* ---------- Phone ---------- */
+@media (max-width: 600px) {
+  .menu { justify-content: center; gap: 8px; padding: 14px 8px 8px; }
+  .button { padding: 12px 14px; font-size: 13px; }
+  .sb-section { padding: 36px 20px 56px; }
+  .sb-grid { gap: 40px; }
+  .sb-card { flex: 1 1 100%; max-width: 430px; }
+  .sb-card-2, .sb-card-3, .sb-card-4 { margin-top: 0; }
+  .about-flip { max-width: calc(100% - 32px); }
+  .about-card { max-width: calc(100% - 32px); padding: 64px 24px 24px; }
+}
+
+/* ---------- Playground ----------
+   Columns 1 and 3 scroll. Columns 2 and 4 stay still. */
+.playground, .menu .menu-back { display: none; }
+.playing { overflow: hidden; }
+.playing .hero, .playing .sb-section, .playing .sb-cursor { display: none; }
+.playing .menu { position: fixed; padding-top: 20px; }
+.playing .menu .menu-back { display: inline-block; margin-right: auto; }
+.playing .playground { display: flex; flex-direction: column; justify-content: center; position: fixed;
+  top: 84px; right: 0; bottom: 16px; left: 0; animation: pg-in .4s ease-out; }
+@keyframes pg-in { from { opacity: 0; translate: 0 16px; } }
+
+.pg-scroller {
+  /* --w is the width of the four columns; the height follows the same shape as your design */
+  --w: min(90vw, 1280px, (100vh - 100px) * 1277 / 828);
+  height: calc(var(--w) * 828 / 1277); overflow-y: auto; overscroll-behavior: contain; scrollbar-width: none; outline: none; }
+.pg-scroller::-webkit-scrollbar { display: none; }
+.pg-grid { display: grid; grid-template-columns: 261fr 274fr 246fr 277fr; align-items: start;
+  column-gap: calc(var(--w) * .057); width: var(--w); margin: 0 auto; }
+.pg-col { display: flex; flex-direction: column; gap: calc(var(--w) * .02); }
+.pg-col img { display: block; width: 100%; height: auto; object-fit: cover; }
+.pg-col-1 img { aspect-ratio: 4 / 5; }
+.pg-col-2 img, .pg-col-3 img, .pg-col-4 img { aspect-ratio: 3 / 4; }
+/* Bangkok is a tall poster: this keeps its title and face inside the frame */
+.pg-col img[src$="bangkok.jpg"] { object-position: 50% 16%; }
+.pg-col-1 { padding-top: calc(var(--w) * .009); }
+.pg-still { position: sticky; top: 0; gap: calc(var(--w) * .024); padding-top: calc(var(--w) * .026); }
+
+@media (max-width: 991px) {
+  .playing .menu { padding: 16px 20px 0; }
+}
+
+/* Phones: two columns, and everything scrolls */
+@media (max-width: 600px) {
+  .playing .menu { justify-content: center; gap: 6px; padding: 14px 6px 0; }
+  .playing .menu .menu-back { margin-right: 0; }
+  .playing .menu .button { padding: 10px; font-size: 12px; }
+  .pg-scroller { --w: calc(100vw - 32px); height: 100%; }
+  .pg-grid { grid-template-columns: 1fr 1fr; column-gap: 12px; row-gap: 12px; padding-bottom: 24px; }
+  .pg-col { gap: 12px; padding-top: 0; }
+  .pg-still { position: static; }
+  .pg-col-1 { order: 1; } .pg-col-3 { order: 2; } .pg-col-2 { order: 3; } .pg-col-4 { order: 4; }
+}
+
+/* ---------- About pop-up: dotted text ---------- */
+.about-title, .about-text, .about-close { font-family: var(--dot-font); text-transform: lowercase; }
+.about-title { font-weight: 600; font-size: var(--dot-size); color: var(--dot-ink); }
+.about-text { font-weight: 500; font-size: clamp(1.1rem, 1.8vw, 1.5rem); line-height: 1.4; color: var(--dot-ink); }
+.about-close { font-weight: 600; font-size: 1.6rem; }
+.lamp-on .about-title, .lamp-on .about-text { color: #fffbf5; }
+
+/* ---------- Record player (top right edge of the board) ---------- */
+.player { --x: 800; --y: 108; --w: 170; aspect-ratio: 400 / 420; z-index: 6; user-select: none; }
+.player-svg { display: block; width: 100%; height: 100%; overflow: visible; cursor: pointer; }
+.disc { transform-origin: 190px 230px; animation: spin 3.2s linear infinite; animation-play-state: paused; }
+.arm { transform-origin: 340px 46px; transform: rotate(-20deg); transition: transform .9s cubic-bezier(.45, 0, .2, 1); }
+.player[data-state="playing"] .disc { animation-play-state: running; }
+.player[data-state="playing"] .arm { transform: rotate(0deg); }
+@keyframes spin { to { transform: rotate(360deg); } }
+.label-title, .label-artist { font-family: var(--dot-font, "Doto", monospace); font-weight: 600; }
+.player-ui { position: absolute; left: 0; width: 90%; top: 99%; align-items: center; display: flex; justify-content: center; gap: 6%; }
+.pbtn { width: 13%; aspect-ratio: 1; border-radius: 50%; border: 1.5px solid rgba(255,255,255,.95); background: rgba(255,255,255,.35); box-shadow: 0 2px 6px rgba(0,0,0,.22);
+  display: grid; place-items: center; padding: 0; cursor: pointer; transition: transform .2s, background .2s; -webkit-backdrop-filter: blur(4px); backdrop-filter: blur(4px); }
+.pbtn:hover { transform: scale(1.1); background: rgba(255,255,255,.6); }
+.pbtn svg { width: 46%; height: 46%; fill: #fff; filter: drop-shadow(0 1px 1px rgba(0,0,0,.3)); }
+.pbtn-main { width: 16%; }
+.pbtn-main .i-pause { display: none; }
+.player[data-state="playing"] .pbtn-main .i-pause { display: block; }
+.player[data-state="playing"] .pbtn-main .i-play { display: none; }
+.player-name { position: absolute; left: 0; width: 90%; top: 124%; text-align: center; font: 600 .78rem/1.2 var(--dot-font, "Doto", monospace); text-transform: lowercase; color: #000; opacity: 0; transition: opacity .3s; pointer-events: none; }
+.player[data-state="playing"] .player-name { opacity: 1; }
+.lamp-on .player-name { color: #fffbf5; }
+
+.player .player-name.err { opacity: 1; }
+
+.player .player-name { display: none !important; }
+
+
+
+/* ---------- About card: photo on the left, then the intro, work experience and education ---------- */
+.about-wrap { display: grid; grid-template-columns: minmax(180px, 250px) 1fr; gap: clamp(24px, 4vw, 52px); align-items: start; }
+.about-photo { display: block; width: 100%; height: auto; transform: rotate(-3deg); filter: drop-shadow(0 10px 18px rgba(0,0,0,.22)); user-select: none; -webkit-user-drag: none; }
+.about-info { display: flex; flex-direction: column; gap: 10px; min-width: 0; }
+.about-info .about-title { font-size: clamp(1.5rem, 2.6vw, 2.3rem); line-height: 1.15; text-transform: none; margin-bottom: 4px; }
+.about-sub { color: #6b7280; font-size: clamp(.95rem, 1.35vw, 1.15rem); text-transform: none; }
+.about-h { margin: 22px 0 2px; font-family: var(--dot-font); font-weight: 600; font-size: clamp(1.1rem, 1.7vw, 1.4rem); color: var(--dot-ink); text-transform: none; }
+.about-rows { list-style: none; margin: 0; padding: 0; }
+.about-rows li { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 10px; padding: 12px 0; border-bottom: 1px solid rgba(0,0,0,.14);
+  font-family: var(--dot-font); font-weight: 500; font-size: clamp(.85rem, 1.2vw, 1.05rem); line-height: 1.3; }
+.about-rows .d, .about-rows .c { color: #6b7280; }
+.about-rows .r { color: var(--dot-ink); }
+.about-rows i { font-style: normal; color: var(--dot-ink); }
+.lamp-on .about-sub, .lamp-on .about-rows .d, .lamp-on .about-rows .c { color: #b8b2a8; }
+.lamp-on .about-h, .lamp-on .about-rows .r, .lamp-on .about-rows i { color: #fffbf5; }
+.lamp-on .about-rows li { border-bottom-color: rgba(255,251,245,.2); }
+@media (max-width: 760px) { .about-wrap { grid-template-columns: 1fr; } .about-photo { width: 52%; margin: 0 auto; } }
+
+/* About card: smaller, square business-card */
+.about-flip { width: min(560px, 74vh, 88vw); max-width: none; aspect-ratio: 1 / 1; }
+.about-flip-inner, .about-flip .about-card { height: 100%; }
+.about-flip .about-card { padding: 28px 30px; gap: 8px; overflow: hidden; }
+.about-wrap { grid-template-columns: 34% 1fr; gap: 18px; height: 100%; }
+.about-info .about-title { font-size: clamp(1.05rem, 2.2vh, 1.45rem); }
+.about-info .about-sub { font-size: .8rem; line-height: 1.35; }
+.about-h { margin: 10px 0 0; font-size: .95rem; }
+.about-rows li { padding: 6px 0; font-size: .72rem; gap: 2px 6px; }
+@media (max-width: 760px) { .about-flip { width: min(86vw, 70vh); } .about-wrap { grid-template-columns: 34% 1fr; } .about-photo { width: 100%; margin: 0; } }
+.about-info .about-title { padding-right: 36px; }
+
+/* About card: rectangle, fits its content */
+.about-flip { width: min(620px, 88vw); aspect-ratio: auto; }
+.about-flip-inner, .about-flip .about-card { height: auto; }
+.about-flip .about-card { min-height: 0; }
+.about-wrap { height: auto; }
+@media (max-width: 760px) { .about-flip { width: 88vw; } }
+
+/* About card: smaller landscape rectangle */
+.about-flip { width: min(540px, 86vw); }
+.about-flip .about-card { padding: 24px 26px; }
+.about-wrap { grid-template-columns: 32% 1fr; gap: 16px; }
+.about-info .about-title { font-size: clamp(.95rem, 2vh, 1.3rem); }
+.about-info .about-sub { font-size: .75rem; }
+.about-h { margin: 8px 0 0; font-size: .88rem; }
+.about-rows li { padding: 5px 0; font-size: .68rem; }
+.sb-card-3 .sb-img { object-position: 50% 50%; }
+.sb-card-2 .sb-img { object-position: 50% 50%; }
+
+/* ---------- Projects: one big cover per project, stacked, caption underneath ---------- */
+.sb-heading { margin: 0 0 28px; text-align: center; font-family: var(--dot-font, inherit); font-size: clamp(1.3rem, 2.2vw, 1.8rem); font-weight: 600; text-transform: none; }
+.sb-grid { max-width: 900px; flex-direction: column; flex-wrap: nowrap; align-items: stretch; gap: 48px; }
+.sb-card, .sb-card-1, .sb-card-2, .sb-card-3, .sb-card-4 { flex: none; max-width: none; width: 100%; margin-top: 0; padding: 0; background: transparent; box-shadow: none; border-radius: 0; rotate: none;
+  display: grid; grid-template-columns: 1fr auto; column-gap: 24px; }
+.sb-tape, .sb-desc, .sb-open { display: none; }
+.sb-imgwrap { grid-column: 1 / -1; border-radius: 18px; aspect-ratio: 16 / 10; }
+.sb-cat { grid-column: 1; margin-top: 12px; font-size: 15px; letter-spacing: 0; }
+.sb-title { grid-column: 2; grid-row: 2; margin: 12px 0 0; font-size: 15px; font-weight: 400; line-height: 1.4; }
+@media (hover: hover) { .sb-card:hover { rotate: none; scale: 1; translate: 0 0; } .sb-card:hover .sb-img { scale: 1.02; } }
+.sb-img { transition: scale .5s ease-out; }
+.sb-imgwrap { overflow: hidden; }
+
+
+
+/* light and dark (lamp on): project headings and captions follow the page */
+.sb-heading, .sb-card, .sb-cat, .sb-title { transition: color .3s; }
+.lamp-on .sb-heading, .lamp-on .sb-card, .lamp-on .sb-cat, .lamp-on .sb-title { color: #fffbf5; }
+.sb-card-3 .sb-img { object-position: 50% 50%; }
+
+/* ---------- Footer ---------- */
+.site-footer { display: flex; justify-content: space-between; align-items: flex-start; gap: 40px; padding: 56px 8vw 64px; border-top: 1px solid rgba(0,0,0,.12); color: var(--dot-ink, #000); transition: border-color .3s, color .3s; }
+.site-footer-art { flex: 1 1 auto; min-height: 120px; }
+.site-footer-links { display: flex; gap: clamp(40px, 8vw, 110px); padding-right: 6vw; }
+.site-footer-links ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 14px; }
+.site-footer-links a, .site-footer-links button { padding: 0; border: 0; background: none; color: inherit; cursor: pointer; text-decoration: none; font: 400 15px/1.2 ui-monospace, "SF Mono", Menlo, monospace; transition: opacity .25s; }
+.site-footer-links a:hover, .site-footer-links button:hover, .site-footer-links a:focus-visible, .site-footer-links button:focus-visible { opacity: .5; outline: none; }
+.lamp-on .site-footer { border-top-color: rgba(255,251,245,.2); color: #fffbf5; }
+.playing .site-footer { display: none; }
+@media (max-width: 600px) { .site-footer { padding: 40px 24px 48px; } .site-footer-links { padding-right: 0; gap: 48px; } }
+
+/* About card: photo sits in the middle of the left side, and the email link on the back */
+.about-wrap { align-items: center; }
+.about-email { color: var(--dot-ink); text-transform: none; text-decoration: underline; text-underline-offset: 4px; }
+.lamp-on .about-email { color: #fffbf5; }
+
+/* About card: a wide rectangle (landscape), not a square */
+.about-flip { width: min(900px, 92vw); }
+.about-flip .about-card { padding: 30px 38px; }
+.about-wrap { grid-template-columns: 31% 1fr; gap: 32px; }
+.about-info .about-title { font-size: clamp(1.1rem, 2vw, 1.5rem); }
+.about-info .about-sub { font-size: .82rem; }
+.about-h { margin: 12px 0 0; font-size: .95rem; }
+.about-rows li { padding: 6px 0; font-size: .76rem; }
+@media (max-width: 760px) { .about-flip { width: 92vw; } .about-flip .about-card { padding: 24px 18px; } .about-wrap { gap: 14px; } }
+
+/* About card: smaller card. Headings keep Doto; the write-up uses Inter */
+.about-flip { width: min(780px, 92vw); }
+.about-flip .about-card { padding: 26px 32px; }
+.about-wrap { grid-template-columns: 30% 1fr; gap: 26px; }
+.about-info .about-title { font-size: clamp(1rem, 1.7vw, 1.3rem); }
+.about-info .about-sub, .about-rows li, .about-back .about-text, .about-email {
+  font-family: Inter, system-ui, sans-serif; text-transform: none; }
+.about-info .about-sub { font-size: .78rem; line-height: 1.5; font-weight: 400; }
+.about-h { margin: 10px 0 0; font-size: .9rem; }
+.about-rows li { padding: 5px 0; font-size: .72rem; font-weight: 500; }
+.about-back .about-text { font-size: .95rem; }
+.about-back .about-title { font-size: 1.6rem; }
+
+/* About card: business-card shape (7 : 4). Everything inside is sized in cqw (% of the card's width), so it all scales together */
+.about-flip { width: min(800px, 92vw); aspect-ratio: 7 / 4; container-type: inline-size; }
+.about-flip-inner, .about-flip .about-card { height: 100%; }
+.about-flip .about-card { padding: 3.2cqw 4cqw; gap: 0; overflow: hidden; border-radius: 1.6cqw; }
+.about-wrap { grid-template-columns: 30% 1fr; gap: 3cqw; height: 100%; align-items: center; }
+.about-info { gap: .5cqw; }
+.about-info .about-title { font-size: 2.5cqw; line-height: 1.2; margin: 0; padding-right: 4cqw; }
+.about-info .about-sub { font-size: 1.5cqw; line-height: 1.5; }
+.about-h { margin: 1.3cqw 0 0; font-size: 1.7cqw; }
+.about-rows li { padding: .6cqw 0; font-size: 1.38cqw; gap: 0 .8cqw; }
+.about-close { top: 1.6cqw; right: 1.8cqw; width: 4cqw; height: 4cqw; font-size: 2.4cqw; }
+.about-back .about-title { font-size: 3.4cqw; }
+.about-back .about-text { font-size: 1.8cqw; margin-top: 1.2cqw; }
+@media (max-width: 760px) { .about-flip { aspect-ratio: auto; } .about-flip-inner, .about-flip .about-card { height: auto; } }
+.about-flip .about-back { justify-content: center; }
+
+/* About card uses only two fonts: Doto (headings, labels) and Inter (all the writing), the same two as the project pages */
+.about-card, .about-card * { font-family: Inter, system-ui, sans-serif; }
+.about-title, .about-h, .about-close { font-family: var(--dot-font); }
+
+/* About card colours are the opposite of the page: black card in light mode, white card in dark mode (when the lamp is on) */
+.about-flip .about-card { background: #000; color: #fffbf5; }
+.about-flip .about-title, .about-flip .about-h, .about-flip .about-text, .about-flip .about-rows .r,
+.about-flip .about-rows i, .about-flip .about-email { color: #fffbf5; }
+.about-flip .about-sub, .about-flip .about-rows .d, .about-flip .about-rows .c { color: #b8b2a8; }
+.about-flip .about-rows li { border-bottom-color: rgba(255,251,245,.2); }
+.about-flip .about-close { background: #fffbf5; color: #131210; }
+
+.lamp-on .about-flip .about-card { background: #fffbf5; color: #000; }
+.lamp-on .about-flip .about-title, .lamp-on .about-flip .about-h, .lamp-on .about-flip .about-text,
+.lamp-on .about-flip .about-rows .r, .lamp-on .about-flip .about-rows i, .lamp-on .about-flip .about-email { color: #000; }
+.lamp-on .about-flip .about-sub, .lamp-on .about-flip .about-rows .d, .lamp-on .about-flip .about-rows .c { color: #6b7280; }
+.lamp-on .about-flip .about-rows li { border-bottom-color: rgba(0,0,0,.14); }
+.lamp-on .about-flip .about-close { background: #000; color: #fff; }
+
+/* Footer heading: same font as "Let's make something." on the contact page */
+.site-footer-art { align-self: center; min-height: 0; flex: 0 1 auto; }
+.site-footer { justify-content: flex-end; gap: clamp(40px, 9vw, 130px); }
+.footer-title { margin: 0; font: 600 clamp(2.4rem, 6vw, 4.4rem)/1.05 var(--dot-font, "Doto", ui-monospace, monospace); text-transform: none; }
+@media (max-width: 600px) { .site-footer { flex-direction: column; } }
+.footer-title a { display: inline-flex; align-items: center; gap: .6em; color: inherit; text-decoration: none; transition: opacity .25s; }
+.footer-title a:hover, .footer-title a:focus-visible { opacity: .5; outline: none; }
+.footer-arrow { width: .75em; height: auto; flex: none; }

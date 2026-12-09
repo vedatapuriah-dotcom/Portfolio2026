@@ -1,0 +1,271 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Veda's Portfolio</title>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Varela+Round:400">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Doto:wght@100..900&family=Inter:wght@400;500;600&display=swap">
+  <link rel="stylesheet" href="style.css?v=83">
+  <link rel="stylesheet" href="book-viewer.css?v=11">
+</head>
+<body class="home">
+
+  <!-- Menu -->
+  <nav class="menu">
+    <a class="button menu-back" href="#home">← back</a>
+    <button class="button" type="button" data-open-about>About me</button>
+    <a class="button" href="#playground">playground</a>
+    <a class="button" href="#connect">contact me</a>
+  </nav>
+
+  <!-- Pinboard: everything in here scales together. Positions are set in style.css -->
+  <header class="hero">
+    <div class="stage">
+      <img class="item board" src="https://cdn.prod.website-files.com/6ad743ab98aa573705da0f26/6ad7621b8bcd6bdc97b19c43_7918201c-e68c-40e5-ba69-c00c979399ca.png" alt="Pinboard">
+      <img class="item lamp" id="lamp" src="https://cdn.prod.website-files.com/6ad743ab98aa573705da0f26/6ad8e7fdbb097b8fa555929f_Unknown-2.png" alt="Lamp">
+      <div class="item lamp-glow"></div>
+      <div class="item lamp-core"></div>
+      <div class="item lamp-wash"></div>
+      <div class="item lamp-rim"></div>
+      <img class="item polaroid" data-open-about src="https://cdn.prod.website-files.com/6ad743ab98aa573705da0f26/6ada6c30c47fc91f64c140bb_veda%20polaroid.png" alt="Veda polaroid">
+      <img class="item mg mg-swatch" data-magnet data-href="versions-of-me.html" src="magnets/swatch.png?v=2" alt="Versions of Me project">
+      <img class="item mg mg-pixel" data-magnet data-href="https://cravebusters.my.canva.site/crave-busters/" data-new-tab src="magnets/pixel.png" alt="Crave Busters project">
+      <img class="item mg mg-croissant" data-magnet src="magnets/croissant.png" alt="">
+      <img class="item mg mg-hoh" data-magnet data-href="house-of-house.html" src="magnets/hoh.png" alt="House of House project">
+      <img class="item mg mg-cap" data-magnet src="magnets/cap.png" alt="">
+      <img class="item mg mg-guava" data-magnet src="magnets/guava.png" alt="">
+      <img class="item mg mg-somehow" data-magnet src="magnets/somehow.png" alt="">
+      <img class="item mg mg-marine" data-magnet data-href="game-design.html" src="magnets/marine.png?v=2" alt="Her Story project">
+      <img class="item mg mg-candy" data-magnet data-href="candy-crush.html" src="magnets/candy.png?v=2" alt="Candy Crush typeface project">
+      <img class="item mg mg-fries" data-magnet src="magnets/fries.png" alt="">
+      <img class="item mg mg-boarding" data-magnet src="magnets/boarding.png?v=2" alt="">
+      <img class="item mg mg-note" data-magnet src="magnets/note-small.png?v=3" alt="">
+      <img class="item mg mg-chai" data-magnet src="magnets/chai.png" alt="">
+      <img class="item bag" id="bag" src="https://cdn.prod.website-files.com/6ad743ab98aa573705da0f26/6ad9f0474886212da13e8c01_e49cec60-f71f-46df-af77-ec540476ad8f.png" alt="Bag">
+      <!-- Shelf at the bottom right of the pinboard. Click a book to open it and flip through. -->
+      <div class="item shelf-home">
+        <img src="book/shelf.png" alt="A shelf with two handmade books">
+        <button class="bk felt" type="button" data-book="felt" aria-label="Open the felt book"></button>
+        <button class="bk story" type="button" data-book="story" aria-label="Open the rainbow storybook"></button>
+      </div>
+      <div class="item pen" aria-hidden="true">
+        <svg viewBox="0 0 34 340" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="pn-smoke" x1="0" x2="1"><stop offset="0" stop-color="#6f747b"/><stop offset=".28" stop-color="#a9aeb5"/><stop offset=".55" stop-color="#8a8f96"/><stop offset="1" stop-color="#5f646b"/></linearGradient>
+            <linearGradient id="pn-clear" x1="0" x2="1"><stop offset="0" stop-color="#cfd3d8"/><stop offset=".3" stop-color="#fbfbfc"/><stop offset=".7" stop-color="#e4e7ea"/><stop offset="1" stop-color="#b9bec4"/></linearGradient>
+            <linearGradient id="pn-cap" x1="0" x2="1"><stop offset="0" stop-color="#2c2f33"/><stop offset=".35" stop-color="#5a5e64"/><stop offset="1" stop-color="#25272b"/></linearGradient>
+          </defs>
+          <!-- smoky grey barrel -->
+          <rect x="5" y="0" width="24" height="238" rx="5" fill="url(#pn-smoke)"/>
+          <rect x="5" y="0" width="24" height="16" rx="5" fill="url(#pn-cap)"/>
+          <rect x="5" y="14" width="24" height="3" fill="#43474d" opacity=".7"/>
+          <!-- ink tube inside the barrel -->
+          <rect x="14.5" y="22" width="5" height="212" rx="2.5" fill="#3c4046" opacity=".75"/>
+          <rect x="15.6" y="22" width="1.2" height="212" fill="#8a9097" opacity=".5"/>
+          <!-- white ring where the grip starts -->
+          <rect x="4.5" y="228" width="25" height="12" rx="3" fill="url(#pn-clear)" stroke="#b9bdc3" stroke-width=".6"/>
+          <!-- clear grip with the ink showing faintly -->
+          <rect x="5" y="238" width="24" height="84" rx="3" fill="url(#pn-clear)" stroke="#c4c8cd" stroke-width=".6"/>
+          <rect x="15.4" y="240" width="3.2" height="52" rx="1.6" fill="#555a61" opacity=".35"/>
+          <!-- narrow clear end -->
+          <path d="M7 320 H27 L24 336 Q17 340 10 336 Z" fill="url(#pn-clear)" stroke="#c4c8cd" stroke-width=".6"/>
+          <!-- highlights down the left side -->
+          <rect x="8" y="20" width="2.4" height="206" rx="1.2" fill="#fff" opacity=".45"/>
+          <rect x="8" y="244" width="2.4" height="72" rx="1.2" fill="#fff" opacity=".8"/>
+        </svg>
+      </div>
+      <div class="item player" id="player" data-state="paused">
+        <svg class="player-svg" viewBox="0 0 400 420" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Record player">
+          <defs>
+            <clipPath id="lblClip"><circle cx="190" cy="230" r="82"/></clipPath>
+            <radialGradient id="vinyl" cx=".42" cy=".38" r=".75"><stop offset="0" stop-color="#2b2b2e"/><stop offset=".55" stop-color="#0d0d0f"/><stop offset="1" stop-color="#050506"/></radialGradient>
+            <linearGradient id="sheen" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".45" stop-color="#fff" stop-opacity=".16"/><stop offset=".55" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+            <linearGradient id="chrome" x1="0" x2="1"><stop offset="0" stop-color="#9aa0a6"/><stop offset=".35" stop-color="#f4f5f6"/><stop offset=".7" stop-color="#c3c7cb"/><stop offset="1" stop-color="#8d9298"/></linearGradient>
+            <radialGradient id="knob" cx=".4" cy=".35" r=".8"><stop offset="0" stop-color="#fafafa"/><stop offset=".6" stop-color="#bfc3c8"/><stop offset="1" stop-color="#8a8f95"/></radialGradient>
+            <path id="arcTitle" d="M 130 230 A 60 60 0 0 1 250 230"/>
+            <path id="arcArtist" d="M 122 230 A 68 68 0 0 0 258 230"/>
+            <filter id="softShadow" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur in="SourceAlpha" stdDeviation="7"/><feOffset dy="8"/><feComponentTransfer><feFuncA type="linear" slope=".38"/></feComponentTransfer><feMerge><feMergeNode/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+          </defs>
+          <g filter="url(#softShadow)">
+            <g class="disc">
+              <circle cx="190" cy="230" r="172" fill="url(#vinyl)"/>
+              <g fill="none" stroke="#fff" stroke-opacity=".07" stroke-width="1">
+                <circle cx="190" cy="230" r="160"/><circle cx="190" cy="230" r="150"/><circle cx="190" cy="230" r="141"/><circle cx="190" cy="230" r="133"/><circle cx="190" cy="230" r="124"/><circle cx="190" cy="230" r="116"/><circle cx="190" cy="230" r="108"/>
+              </g>
+              <circle cx="190" cy="230" r="82" fill="#3f5290"/>
+              <circle cx="190" cy="230" r="82" fill="none" stroke="#2c3a6c" stroke-width="2"/>
+              <text class="label-title" font-size="15" fill="#fff" letter-spacing=".3"><textPath href="#arcTitle" startOffset="50%" text-anchor="middle" id="labelTitle">Mr. Brightside</textPath></text>
+              <text class="label-artist" font-size="9" fill="#d5dbf3" letter-spacing=".8"><textPath href="#arcArtist" startOffset="50%" text-anchor="middle" id="labelArtist">THE KILLERS</textPath></text>
+              <image id="labelArt" x="108" y="148" width="164" height="164" clip-path="url(#lblClip)" preserveAspectRatio="xMidYMid slice" style="display:none"/>
+              <circle cx="190" cy="230" r="82" fill="none" stroke="#000" stroke-opacity=".35" stroke-width="1.5"/>
+              <circle cx="190" cy="230" r="13" fill="#2e3b73" class="spindle"/><circle cx="190" cy="230" r="6.5" fill="#050506"/>
+            </g>
+            <circle cx="190" cy="230" r="172" fill="url(#sheen)" pointer-events="none"/>
+            <g class="arm" id="arm">
+              <circle cx="340" cy="46" r="34" fill="#e6e7e9" fill-opacity=".7" stroke="#cfd2d5"/>
+              <circle cx="340" cy="46" r="21" fill="url(#knob)" stroke="#9a9fa5"/>
+              <path d="M 346 62 C 372 90, 382 130, 380 190 L 380 330" fill="none" stroke="url(#chrome)" stroke-width="9" stroke-linecap="round"/>
+              <rect x="368" y="318" width="24" height="46" rx="5" fill="url(#chrome)" stroke="#9a9fa5"/>
+              <rect x="352" y="112" width="12" height="20" rx="3" fill="url(#chrome)" transform="rotate(-24 358 122)"/>
+              <path d="M 336 28 L 310 6" stroke="url(#chrome)" stroke-width="10" stroke-linecap="round"/>
+            </g>
+          </g>
+        </svg>
+        <div class="player-ui">
+          <button type="button" class="pbtn" id="prev" aria-label="Previous song"><svg viewBox="0 0 24 24"><path d="M11 6v12l-8-6zM21 6v12l-8-6z"/></svg></button>
+          <button type="button" class="pbtn pbtn-main" id="toggle" aria-label="Play or pause"><svg class="i-play" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg><svg class="i-pause" viewBox="0 0 24 24"><path d="M7 5h4v14H7zM13 5h4v14h-4z"/></svg></button>
+          <button type="button" class="pbtn" id="next" aria-label="Next song"><svg viewBox="0 0 24 24"><path d="M13 6v12l8-6zM3 6v12l8-6z"/></svg></button>
+        </div>
+        <div class="player-name" id="playerName" aria-live="polite">Mr. Brightside · The Killers</div>
+      </div>
+      <img class="item rhode pop" src="https://cdn.prod.website-files.com/6ad743ab98aa573705da0f26/6ad9ee4a7df26b87328330a1_rhode.png" alt="">
+      <img class="item airpods pop" src="https://cdn.prod.website-files.com/6ad743ab98aa573705da0f26/6af4e2157e982d811a34136b_Unknown-9.png" alt="">
+    </div>
+  </header>
+
+  <!-- Project cards -->
+  <section class="sb-section" id="work">
+    <h2 class="sb-heading">View Projects</h2>
+    <div class="sb-grid">
+      <a class="sb-card sb-card-1" href="https://cravebusters.my.canva.site/crave-busters/" target="_blank" rel="noopener">
+        <div class="sb-tape"></div>
+        <div class="sb-imgwrap"><img class="sb-img" src="https://cdn.prod.website-files.com/6ad743ab98aa573705da0f26/6af5bfecdc6c93c4e922ff06_EA3%20ppt.pdf.png" alt="Crave Busters"></div>
+        <div class="sb-cat">UI/UX</div>
+        <div class="sb-title">Crave Busters</div>
+        <p class="sb-desc">Short project description.</p>
+        <div class="sb-open">open ↗</div>
+      </a>
+
+      <a class="sb-card sb-card-3" href="versions-of-me.html">
+        <div class="sb-tape sb-tape-c"></div>
+        <div class="sb-imgwrap"><img class="sb-img" src="versions-of-me/card-fold-open.jpg" alt="Versions of Me"></div>
+        <div class="sb-cat">Play design</div>
+        <div class="sb-title">Versions of Me</div>
+        <p class="sb-desc">Short project description.</p>
+        <div class="sb-open">open ↗</div>
+      </a>
+
+      <a class="sb-card sb-card-2" href="house-of-house.html">
+        <div class="sb-tape sb-tape-b"></div>
+        <div class="sb-imgwrap"><img class="sb-img" src="house-of-house/card-cover-logo3.jpg" alt="House of House"></div>
+        <div class="sb-cat">Logo design</div>
+        <div class="sb-title">House of House</div>
+        <p class="sb-desc">Short project description.</p>
+        <div class="sb-open">open ↗</div>
+      </a>
+
+      <a class="sb-card sb-card-4" href="candy-crush.html">
+        <div class="sb-tape"></div>
+        <div class="sb-imgwrap"><img class="sb-img" src="candy-crush/cover.jpg" alt="Candy Crush"></div>
+        <div class="sb-cat">Typeface</div>
+        <div class="sb-title">Candy Crush</div>
+        <p class="sb-desc">Short project description.</p>
+        <div class="sb-open">open ↗</div>
+      </a>
+
+      <a class="sb-card sb-card-5" href="game-design.html">
+        <div class="sb-tape"></div>
+        <div class="sb-imgwrap"><img class="sb-img" src="game-design/cover.jpg" alt="Her Story"></div>
+        <div class="sb-cat">Game design</div>
+        <div class="sb-title">Her Story</div>
+        <p class="sb-desc">Short project description.</p>
+        <div class="sb-open">open ↗</div>
+      </a>
+    </div>
+  </section>
+
+  <!-- Playground: opens from the "playground" button. Posters are in the playground folder -->
+  <!-- Footer: same links as the nav, no illustration yet (it goes in .site-footer-art) -->
+  <footer class="site-footer" id="connect">
+    <div class="site-footer-art"><h2 class="footer-title"><a href="#connect"><svg class="footer-arrow" viewBox="0 0 48 24" aria-hidden="true"><path d="M2 12h40M31 3l11 9-11 9" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="square"/></svg> Let's Connect</a></h2></div>
+    <nav class="site-footer-links" aria-label="Footer">
+      <ul>
+        <li><a href="#" target="_blank" rel="noopener">WhatsApp</a></li>
+        <li><a href="#" target="_blank" rel="noopener">Instagram</a></li>
+        <li><a href="#connect">Contact</a></li>
+      </ul>
+      <ul>
+        <li><a href="#home">Home</a></li>
+        <li><button type="button" data-open-about>About</button></li>
+        <li><a href="#work">Work</a></li>
+      </ul>
+    </nav>
+  </footer>
+
+  <main class="playground" aria-label="Playground">
+    <div class="pg-scroller" tabindex="0">
+      <div class="pg-grid">
+        <div class="pg-col pg-scroll pg-col-1">
+          <img src="playground/bangkok.jpg" alt="Bangkok poster">
+          <img src="playground/broth.jpg" alt="Banng broth poster">
+          <img src="playground/what-to-thai.jpg" alt="What to Thai poster">
+          <img src="playground/quote.jpg" alt="Banng press quote poster">
+          <img src="playground/hiring.jpg" alt="Banng hiring poster">
+          <img src="playground/some-tables.jpg" alt="Banng some tables get booked first poster">
+          <img src="playground/slink-small-plates.jpg" alt="Slink's top five small plates poster">
+          <img src="playground/slink-top-five.jpg" alt="Slink's top five birthday dinner poster">
+        </div>
+        <div class="pg-col pg-still pg-col-2">
+          <img src="playground/smoky.jpg" alt="Smoky sweet citrus drink poster">
+          <img src="playground/mac-and-cheese.jpg" alt="Mac and cheese poster">
+        </div>
+        <div class="pg-col pg-scroll pg-col-3">
+          <img src="playground/veg-mexican.jpg" alt="Veg Mexican food poster">
+          <img src="playground/habanero.jpg" alt="Habanero pops poster">
+          <img src="playground/torta.jpg" alt="Torta pambazo poster">
+          <img src="playground/nachos.jpg" alt="Nachos poster">
+          <img src="playground/churros.jpg" alt="Churros poster">
+          <img src="playground/slink-avocado-slider.jpg" alt="Slink's devilled avocado and slider poster">
+          <img src="playground/slink-grilled-chicken.jpg" alt="Slink's grilled chicken poster">
+          <img src="playground/slink-cheesecake-ceviche.jpg" alt="Slink's cheesecake and ceviche poster">
+        </div>
+        <div class="pg-col pg-still pg-col-4">
+          <img src="playground/cocktail-1.jpg" alt="Cocktail poster">
+          <img src="playground/cocktail-2.jpg" alt="Cocktail poster">
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <div class="sb-cursor" id="cursor">View</div>
+
+  <div class="about-overlay" id="about">
+    <div class="about-flip">
+      <div class="about-flip-inner" id="about-flip" title="Click to flip">
+        <div class="about-card">
+          <button class="about-close" id="about-close" aria-label="Close">×</button>
+          <div class="about-wrap">
+            <img class="about-photo" src="https://cdn.prod.website-files.com/6ad743ab98aa573705da0f26/6ada6c30c47fc91f64c140bb_veda%20polaroid.png" alt="Veda">
+            <div class="about-info">
+              <h2 class="about-title">I'm Veda Tapuriah, a designer who loves to explore.</h2>
+              <p class="about-text about-sub">I love finding design problems and solving them across branding, type, illustration and web, and I enjoy creating socials for different brands. I love to use colour to add meaning and to create emphasis.</p>
+              <p class="about-text about-sub">I keep trying new mediums until an idea finds its own form.</p>
+              <h3 class="about-h">Tools</h3>
+              <p class="about-text about-sub">Photoshop, Illustrator, Figma, Canva, Affinity, Sketchbook, Claude, ChatGPT and Gemini.</p>
+              <h3 class="about-h">Work Experience</h3>
+              <ul class="about-rows">
+                <li><span class="d">2 months</span><i>|</i><span class="c">Quipp</span><i>|</i><span class="r">Social media agency</span></li>
+              </ul>
+              <h3 class="about-h">Education</h3>
+              <ul class="about-rows">
+                <li><span class="d">2025 - 2029</span><i>|</i><span class="c">Atlas SkillTech University</span><i>|</i><span class="r">B.Des Communication Design</span></li>
+              </ul>
+            </div>
+          </div>
+        </div>
+        <div class="about-card about-back">
+          <button class="about-close" id="about-close-back" aria-label="Close">×</button>
+          <h2 class="about-title">Veda</h2>
+          <p class="about-text about-sub">When I'm not designing, you'll find me watching a movie or a web series, whether it's sci-fi, rom-com or a thriller.</p>
+          <a class="about-text about-email" href="mailto:vedatapuriah@gmail.com" onclick="event.stopPropagation()">vedatapuriah@gmail.com</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js?v=10"></script>
+  <script src="book-viewer.js?v=12"></script>
+  <script src="record-player.js?v=10"></script>
+</body>
+</html>

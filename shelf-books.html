@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>The Shelf</title>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Doto:wght@100..900&display=swap">
+  <link rel="stylesheet" href="book-viewer.css?v=11">
+  <style>
+    * { box-sizing: border-box; margin: 0; }
+    html, body { height: 100%; }
+    body { background: radial-gradient(ellipse at 50% 30%, #aeaca7 0%, #8f8d89 60%, #787672 100%); font-family: system-ui, sans-serif; overflow: hidden; }
+    .back { position: fixed; top: 20px; left: 20px; z-index: 40; padding: 8px 16px; color: #fff; text-decoration: none;
+      font: 600 15px/20px Doto, monospace; letter-spacing: .02em; text-transform: lowercase; transition: color .3s; }
+    .back:hover, .back:focus-visible { color: #444; outline: none; }
+
+    /* ---------- the shelf ---------- */
+    .wall { height: 100%; display: grid; place-items: center; padding: 4vh 4vw; }
+    .shelf { position: relative; width: min(100%, calc(92vh * 2099 / 1360), 1300px); aspect-ratio: 2099 / 1360; }
+    .shelf > img { width: 100%; height: 100%; display: block; user-select: none; -webkit-user-drag: none; pointer-events: none; }
+    .felt  { left: 48.5%; top: 11.0%; width: 6.7%; height: 47.4%; }
+    .story { left: 55.4%; top: 2.2%;  width: 3.0%; height: 56.2%; }
+
+  </style>
+</head>
+<body>
+  <a class="back" href="index.html">← back</a>
+
+  <main class="wall">
+    <div class="shelf">
+      <img src="book/shelf.png" alt="A white shelf with two handmade books standing on it">
+      <button class="bk felt" data-book="felt" aria-label="Open the felt book"></button>
+      <button class="bk story" data-book="story" aria-label="Open the rainbow storybook"></button>
+    </div>
+  </main>
+  <script src="book-viewer.js?v=12"></script>
+</body>
+</html>

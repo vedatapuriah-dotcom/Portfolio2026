@@ -1,0 +1,188 @@
+* { box-sizing: border-box; margin: 0; }
+
+body {
+  background: #000;
+  color: #fff;
+  font-family: Inter, system-ui, sans-serif;
+}
+
+.back {
+  position: fixed;
+  top: 20px;
+  left: 20px;
+  z-index: 2;
+  padding: 8px 16px;
+  border: 0;
+  border-radius: 0;
+  background: none;
+  color: #fff;
+  font: 600 15px/20px Doto, monospace;
+  letter-spacing: .02em;
+  text-transform: lowercase;
+  text-decoration: none;
+  transition: color .3s;
+}
+
+.back:hover,
+.back:focus-visible { color: #8a8a8a; outline: none; }
+
+/* Laptop and desktop: words on the left, photos on the right */
+.project {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(32px, 5vw, 96px);
+  padding: 16px clamp(16px, 4vw, 80px);
+}
+
+.words { flex: 0 1 620px; }
+
+h1 {
+  font-family: 'EB Garamond', Georgia, serif;
+  font-weight: 400;
+  font-size: clamp(32px, 3vw, 54px);
+  margin-bottom: 28px;
+}
+
+.words p {
+  font-size: clamp(14px, 1.05vw, 18px);
+  line-height: 1.5;
+}
+
+.words p + p { margin-top: 1.5em; }
+
+/* The whole photo grid always fits in the window, so no snail is cut off */
+.collage {
+  position: relative;
+  flex: none;
+  width: min(54vw, calc((100vh - 32px) * 850 / 1008));
+  aspect-ratio: 850 / 1008;
+  overflow: hidden;
+  container-type: inline-size;
+}
+
+.photos {
+  border-radius: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.snail {
+  position: absolute;
+  top: 0;
+  left: 0;
+  transform-origin: 50% 50%;
+  pointer-events: none;
+  will-change: transform;
+}
+
+.snail img {
+  display: block;
+  width: 100%;
+}
+
+/* Tablet and phone: words first, then the photos at full width */
+@media (max-width: 900px) {
+  /* scrolls away with the page so it never covers the words */
+  .back { position: absolute; }
+
+  .project {
+    flex-direction: column;
+    padding: 80px 16px 24px;
+  }
+
+  .words { flex: none; max-width: 620px; }
+
+  .collage { width: min(100%, 700px); }
+}
+
+/* Laptop and desktop, from the reference screenshot (1354 x 764):
+   photos fill the right 62.5% edge to edge, the words stay pinned bottom left in the black space */
+@media (min-width: 901px) {
+  .project { align-items: flex-start; justify-content: flex-end; gap: 0; padding: 0; }
+  .collage { flex: none; width: 62.5vw; }
+  .words {
+    position: sticky; top: 0; align-self: flex-start; flex: none;
+    height: 100vh; width: clamp(280px, 31.4vw, 640px);
+    display: flex; flex-direction: column; justify-content: flex-end; padding-bottom: 6vh;
+    margin-left: clamp(20px, 2.95vw, 60px); margin-right: auto;
+  }
+  h1 { font-size: clamp(26px, 2.6vw, 56px); margin-bottom: 2vw; }
+  .words p { font-size: clamp(11px, .96vw, 20px); line-height: 1.3; }
+  .words p + p { margin-top: 1.3em; }
+}
+
+/* ---------- Opening screens (built by house-of-house-intro.js) ---------- */
+.intro-on { overflow: hidden; }
+
+.intro {
+  position: fixed;
+  inset: 0;
+  z-index: 3;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  background: #000;
+}
+
+/* the Figma screen, as large as it can be while still fitting in the window */
+.intro-frame {
+  position: relative;
+  width: min(100vw, calc(100vh * 1608 / 904));
+  aspect-ratio: 1608 / 904;
+  overflow: visible;   /* logos spread out on hover and may leave the frame; the window edge clips them instead */
+  container-type: inline-size;
+}
+
+.intro-frame img { display: block; position: absolute; }
+
+.intro-photo { object-fit: cover; border-radius: 0; }
+
+.intro-frame .intro-logo {
+  top: 0;
+  left: 0;
+  transition-property: transform, opacity;
+  transition-timing-function: ease-in-out;
+}
+
+.intro-button {
+  position: absolute;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+}
+
+.intro-button:focus-visible { outline: 2px solid #fff; border-radius: 0; outline-offset: -2px; }
+
+.intro-group { position: absolute; inset: 0; }
+
+.intro-number {
+  position: absolute;
+  font-weight: 700;
+  line-height: 100px;
+  text-align: center;
+}
+
+.intro-second { opacity: 0; pointer-events: none; }
+.intro-second, .intro-photo { transition: opacity .55s ease; }
+
+/* screen 2 */
+.two .intro-second { opacity: 1; }
+.two .intro-photo,
+.two .intro-purple,
+.two .intro-green { opacity: 0; }
+.two .intro-purple,
+.two .intro-green { transition-duration: .55s !important; }
+
+/* the project page while it slides up over screen 2 */
+.project.sliding {
+  position: fixed;
+  inset: 0;
+  z-index: 4;
+  overflow: hidden;
+  background: #000;
+}
+
+.back { z-index: 5; }

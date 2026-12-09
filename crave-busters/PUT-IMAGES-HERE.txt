@@ -1,0 +1,2 @@
+This folder is no longer used: the Crave Busters page now plays your Canva site directly.
+You can delete this folder.

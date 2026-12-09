@@ -1,0 +1,100 @@
+/* Her Story: one centred column of pictures and colour blocks. Square corners, one gap everywhere. */
+@font-face { font-family: Script; src: url(game-design/fonts/leckerli.woff2) format("woff2"); }
+@font-face { font-family: Serif; src: url(game-design/fonts/garamond.woff2) format("woff2"); font-weight: 400 800; }
+@font-face { font-family: Serif; src: url(game-design/fonts/garamond-italic.woff2) format("woff2"); font-weight: 400 800; font-style: italic; }
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+:root { --gap: clamp(8px, 1.1vw, 16px); }
+body { background: #000; color: #fff; font-family: Serif, Georgia, serif; }
+img, video { display: block; width: 100%; height: auto; }
+
+.back { position: fixed; top: 20px; left: 20px; z-index: 5; padding: 8px 16px; color: #fff; mix-blend-mode: difference;
+        font: 600 15px/20px Doto, monospace; letter-spacing: .02em; text-transform: lowercase; text-decoration: none; }
+.back:hover, .back:focus-visible { opacity: .6; }
+
+/* same layout as the Candy Crush page: words held on the left, pictures scroll on the right */
+.project { display: flex; align-items: flex-start; justify-content: flex-end; }
+.words { position: sticky; top: 0; align-self: flex-start; flex: none; height: 100vh; width: clamp(280px, 31.4vw, 640px);
+         display: flex; flex-direction: column; justify-content: flex-end; padding-bottom: 6vh;
+         margin-left: clamp(20px, 2.95vw, 60px); margin-right: auto; font-family: Inter, system-ui, sans-serif; }
+.words h1 { font-family: 'EB Garamond', Serif, Georgia, serif; font-weight: 400; font-size: clamp(26px, 2.6vw, 56px); margin-bottom: min(2vw, 3vh); }
+.words p { font-size: clamp(12px, min(.96vw, 1.9vh), 20px); line-height: 1.35; }
+.words p + p { margin-top: 1.1em; }
+.words .meta { color: #9a9a9a; }
+
+.mosaic { flex: none; width: 62.5vw; padding: var(--gap) var(--gap) 80px 0; container-type: inline-size; }
+.pink  { background: #fe0166; color: #fffadc; }
+.cream { background: #fffadc; color: #2a1a14; }
+.green { background: #3b4925; color: #fffadc; }
+.blue  { background: #b9e0fd; color: #123a4a; }
+
+
+/* a tight mosaic: pictures and posters, one gap everywhere, small labels between groups */
+.row { display: grid; gap: var(--gap); margin-bottom: var(--gap); }
+.r1 { grid-template-columns: minmax(0, 1fr); }
+.r2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.r3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.r4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.caption { margin: 56px 0 18px; text-align: center; font-family: 'EB Garamond', Serif, Georgia, serif; font-size: 14px; font-weight: 400;
+           letter-spacing: .06em; text-transform: uppercase; color: #cfcfcf; }
+
+.poster { container-type: inline-size; display: flex; flex-direction: column; align-items: center; justify-content: space-between; text-align: center; overflow: hidden; }
+.paper { background: #f9f5e9; color: #2a2624; }
+
+.name { aspect-ratio: 4 / 5; padding: 8% 0; }
+.name div { display: flex; flex-direction: column; white-space: nowrap; }
+.name span { font: 400 21cqw/1.02 Script, cursive; }
+.name span:nth-child(even) { opacity: .45; }
+.name p { font-size: 6cqw; font-style: italic; }
+
+.guides { aspect-ratio: 4 / 5; padding: 7% 5%; }
+.guides p { font: 400 8cqw/1.2 Script, cursive; }
+.pair { display: flex; align-items: flex-end; justify-content: center; gap: 5cqw; width: 100%; height: 82cqw; }
+.pair img { width: auto; max-width: 46%; height: 100%; object-fit: contain; object-position: bottom; }
+
+.stat { aspect-ratio: 3 / 4; padding: 10% 8%; }
+.stat .top { font-size: 8cqw; letter-spacing: .1em; text-transform: uppercase; }
+.stat b { font: 400 36cqw/1 Script, cursive; white-space: nowrap; }
+.stat i { font-style: normal; font-size: .4em; }
+.stat p:last-child { font-size: 9cqw; line-height: 1.2; }
+
+.line { padding: 9% 8%; justify-content: center; }
+.line p { font: 400 6.2cqw/1.25 Script, cursive; }
+
+/* tilted type strips that read as the order of play */
+.strips { overflow: hidden; padding: 22px 0 30px; margin-bottom: var(--gap); }
+.strip { width: 108%; margin-left: -4%; padding: 12px 0; white-space: nowrap; overflow: hidden; }
+.strip div { display: flex; align-items: center; justify-content: flex-start; padding-left: 5%; gap: 2.2cqw; }
+.strip span { font: 400 clamp(22px, 3.8cqw, 40px)/1.2 Script, cursive; }
+.strip i { font-style: normal; font-size: 18px; }
+.strip:nth-child(2) div { padding-left: 9%; }
+.strip:nth-child(1) { transform: rotate(-1.6deg); }
+.strip:nth-child(2) { transform: rotate(1.2deg); margin-top: 8px; margin-bottom: 8px; }
+.strip:nth-child(3) { transform: rotate(-.8deg); }
+
+.pen { aspect-ratio: 3 / 5; justify-content: center; gap: 6%; padding: 6%; }
+.pen p { font-size: 7.5cqw; font-style: italic; }
+.woman { aspect-ratio: 3 / 5; justify-content: flex-start; padding: 8% 8% 6%; }
+.woman img { width: 100%; height: auto; }
+.woman b { margin: auto 0; padding: 4cqw 0; font: 400 10.5cqw/1.2 Script, cursive; }
+.woman p { font-size: 7cqw; line-height: 1.2; }
+
+@container (max-width: 520px) {
+  .r2, .r3 { grid-template-columns: minmax(0, 1fr); }
+  .stat { aspect-ratio: 8 / 5; padding: 6%; }
+  .stat .top { font-size: 4.5cqw; }
+  .stat b { font-size: 24cqw; }
+  .stat p:last-child { font-size: 5cqw; }
+  .r4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .strip span { font-size: 17px; }
+}
+@media (max-width: 900px) {
+  .project { flex-direction: column; }
+  .words { position: static; height: auto; width: auto; max-width: 620px; padding: 90px 20px 32px; margin: 0; }
+  .words p { font-size: 15px; }
+  .mosaic { width: 100%; padding: 0 var(--gap) 60px; }
+}
+/* short, wide windows: let the words scroll with the page rather than clip */
+@media (min-width: 901px) and (max-height: 560px) {
+  .words { position: static; height: auto; padding: 90px 0 40px; }
+}
