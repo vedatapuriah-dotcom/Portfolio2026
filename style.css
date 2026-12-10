@@ -423,8 +423,9 @@ img { max-width: 100%; vertical-align: middle; display: inline-block; border: 0;
 /* About card back: the list of things I do when I'm not designing, with peelable stickers around it.
    Text matches the write-up on the front: Inter, 1.5cqw, same grey. */
 .about-flip .about-back { overflow: visible; display: flex; align-items: center; justify-content: center; }
-.about-back-copy { width: 52%; position: relative; z-index: 1; }
-.about-back .about-lead { font-size: 1.5cqw; line-height: 1.5; font-weight: 400; margin: 0 0 .8cqw; }
+.about-back-copy { width: 56%; position: relative; z-index: 1; }
+.about-flip .about-back .about-lead { font-family: var(--dot-font); font-size: 2.5cqw; line-height: 1.2; font-weight: 600; text-transform: none; color: #fffbf5; margin: 0 0 1.2cqw; }
+.lamp-on .about-flip .about-back .about-lead { color: #000; }
 .about-likes { margin: 0; padding: 0 0 0 1.3em; list-style: disc; display: flex; flex-direction: column; gap: .5cqw; }
 .about-likes li { font-size: 1.5cqw; line-height: 1.5; font-weight: 400; text-transform: none; color: #b8b2a8; }
 .lamp-on .about-likes li { color: #6b7280; }
