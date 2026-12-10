@@ -41,12 +41,12 @@ img { max-width: 100%; vertical-align: middle; display: inline-block; border: 0;
 .mg-pixel     { --x: 432; --y: 236; --w: 52; }
 .mg-swatch    { --x: 219; --y: 310; --w: 74; }
 .mg-cap       { --x: 733; --y: 310; --w: 57; }
-.mg-croissant { --x: 375; --y: 392; --w: 62; }
+.mg-croissant { --x: 380; --y: 395; --w: 50; }
 .mg-guava     { --x: 651; --y: 505; --w: 47; }
 .mg-hoh       { --x: 457; --y: 475; --w: 60; }
 .mg-marine    { --x: 362; --y: 484; --w: 41.1; }
 .mg-candy     { --x: 537; --y: 236; --w: 66; }
-.mg-fries     { --x: 562; --y: 506; --w: 42; }
+.mg-fries     { --x: 562; --y: 510; --w: 34; }
 .mg-somehow   { --x: 629; --y: 234; --w: 122; }
 .mg-boarding  { --x: 681; --y: 390; --w: 213; }
 .mg-note      { --x: 305; --y: 228; --w: 97.6; }
@@ -54,10 +54,10 @@ img { max-width: 100%; vertical-align: middle; display: inline-block; border: 0;
 .mg-tokyo     { --x: 440; --y: 555; --w: 58; }
 .mg-miyeon    { --x: 652; --y: 302; --w: 58; }
 .mg-ticket    { --x: 725; --y: 532; --w: 84; }
-.mg-cha       { --x: 790; --y: 322; --w: 28; }
-.mg-happiness { --x: 850; --y: 468; --w: 28; }
-.mg-friends   { --x: 205; --y: 236; --w: 78; }
-.mg-group     { --x: 306; --y: 392; --w: 44; }
+.mg-cha       { --x: 785; --y: 318; --w: 42; }
+.mg-happiness { --x: 845; --y: 470; --w: 42; }
+.mg-friends   { --x: 196; --y: 232; --w: 104; }
+.mg-group     { --x: 298; --y: 392; --w: 62; }
 .mg { will-change: translate; }  /* the soft shadow is part of each picture, so nothing is redrawn while it moves */
 .bag      { --x: 41;  --y: 444; --w: 337; z-index: 8; cursor: pointer; }
 [data-magnet] { z-index: 4; cursor: grab; touch-action: none; }
