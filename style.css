@@ -51,11 +51,12 @@ img { max-width: 100%; vertical-align: middle; display: inline-block; border: 0;
 .mg-boarding  { --x: 681; --y: 390; --w: 213; }
 .mg-note      { --x: 305; --y: 228; --w: 97.6; }
 .mg-chai      { --x: 592; --y: 385; --w: 56; }
+.mg-tokyo     { --x: 440; --y: 555; --w: 58; }
 .mg { will-change: translate; }  /* the soft shadow is part of each picture, so nothing is redrawn while it moves */
 .bag      { --x: 41;  --y: 444; --w: 337; z-index: 5; cursor: pointer; }
 [data-magnet] { z-index: 4; cursor: grab; touch-action: none; }
 /* the small magnets slide OVER the big pieces (note, swatch strip, somehow sticker, boarding pass) */
-.mg-pixel, .mg-croissant, .mg-hoh, .mg-cap, .mg-guava, .mg-marine, .mg-candy, .mg-fries { z-index: 5; }
+.mg-pixel, .mg-croissant, .mg-hoh, .mg-cap, .mg-guava, .mg-marine, .mg-candy, .mg-fries, .mg-tokyo { z-index: 5; }
 [data-href] { cursor: pointer; }  /* magnets that open a project */
 
 /* Lamp light. It starts at the shade's opening and spreads down onto the board, like a real lamp.
@@ -419,16 +420,3 @@ img { max-width: 100%; vertical-align: middle; display: inline-block; border: 0;
 .footer-title a { display: inline-flex; align-items: center; gap: .6em; color: inherit; text-decoration: none; transition: opacity .25s; }
 .footer-title a:hover, .footer-title a:focus-visible { opacity: .5; outline: none; }
 .footer-arrow { width: .75em; height: auto; flex: none; }
-
-/* About card back: the list of things I do when I'm not designing, with peelable stickers around it.
-   Text matches the write-up on the front: Inter, 1.5cqw, same grey. */
-.about-flip .about-back { overflow: visible; display: flex; align-items: center; justify-content: center; }
-.about-back-copy { width: 56%; position: relative; z-index: 1; }
-.about-flip .about-back .about-lead { font-family: var(--dot-font); font-size: 2.5cqw; line-height: 1.2; font-weight: 600; text-transform: none; color: #fffbf5; margin: 0 0 1.2cqw; }
-.lamp-on .about-flip .about-back .about-lead { color: #000; }
-.about-likes { margin: 0; padding: 0 0 0 1.3em; list-style: disc; display: flex; flex-direction: column; gap: .5cqw; }
-.about-likes li { font-size: 1.5cqw; line-height: 1.5; font-weight: 400; text-transform: none; color: #b8b2a8; }
-.lamp-on .about-likes li { color: #6b7280; }
-.about-stickers { position: absolute; pointer-events: none; z-index: 2; }
-.about-overlay { touch-action: none; }
-@media (max-width: 760px) { .about-flip .about-back { padding: 100px 24px; } .about-back-copy { width: 80%; } }
