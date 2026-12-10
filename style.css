@@ -54,8 +54,8 @@ img { max-width: 100%; vertical-align: middle; display: inline-block; border: 0;
 .mg-tokyo     { --x: 440; --y: 555; --w: 58; }
 .mg-miyeon    { --x: 652; --y: 302; --w: 58; }
 .mg-ticket    { --x: 725; --y: 532; --w: 84; }
-.mg-cha       { --x: 785; --y: 318; --w: 42; }
-.mg-happiness { --x: 845; --y: 470; --w: 42; }
+.mg-cha       { --x: 800; --y: 322; --w: 42; }
+.mg-happiness { --x: 770; --y: 442; --w: 42; }
 .mg-friends   { --x: 196; --y: 232; --w: 104; }
 .mg-group     { --x: 298; --y: 392; --w: 62; }
 .mg { will-change: translate; }  /* the soft shadow is part of each picture, so nothing is redrawn while it moves */
