@@ -90,6 +90,8 @@ img { max-width: 100%; vertical-align: middle; display: inline-block; border: 0;
 .airpods { --x: 201; --y: 537; --w: 85;  z-index: 9; }
 /* Shelf: its plank sits under the pinboard's bottom right corner (plank x 603-1030, top edge y 679), the two books standing on it */
 .shelf-home { --x: 603; --y: 514; --w: 440; aspect-ratio: 2106 / 1362; z-index: 8; }
+.shelf-home { pointer-events: none; }  /* its empty corners must not block the magnets underneath */
+.shelf-home .bk { pointer-events: auto; }
 .shelf-home > img { width: 100%; height: auto; display: block; pointer-events: none; user-select: none; -webkit-user-drag: none; }
 .shelf-home .felt  { left: 48.5%; top: 11.0%; width: 6.7%; height: 47.4%; }
 .shelf-home .story { left: 55.4%; top: 2.2%;  width: 3.0%; height: 56.2%; }
