@@ -56,7 +56,11 @@ img { max-width: 100%; vertical-align: middle; display: inline-block; border: 0;
 .bag      { --x: 41;  --y: 444; --w: 337; z-index: 4; cursor: pointer; }
 [data-magnet] { z-index: 4; cursor: grab; touch-action: none; }
 /* the small magnets slide OVER the big pieces (note, swatch strip, somehow sticker, boarding pass) */
-.mg-pixel, .mg-croissant, .mg-hoh, .mg-cap, .mg-guava, .mg-marine, .mg-candy, .mg-fries, .mg-tokyo { z-index: 5; }
+/* a smaller magnet sits on top of a bigger one: candy, croissant and house of house are bigger than the Tokyo magnet, so it goes over them;
+   cap, pixel, guava, marine and fries are smaller, so they go over it */
+.mg-candy, .mg-croissant, .mg-hoh { z-index: 5; }
+.mg-tokyo { z-index: 6; }
+.mg-cap, .mg-pixel, .mg-guava, .mg-marine, .mg-fries { z-index: 7; }
 [data-href] { cursor: pointer; }  /* magnets that open a project */
 
 /* Lamp light. It starts at the shade's opening and spreads down onto the board, like a real lamp.
@@ -80,15 +84,15 @@ img { max-width: 100%; vertical-align: middle; display: inline-block; border: 0;
   background: radial-gradient(ellipse closest-side at 50% 50%, rgba(255,226,160,.62) 0, rgba(255,200,110,.38) 60%, rgba(255,190,100,0) 100%); }
 
 /* items that pop out of the bag */
-.rhode   { --x: 86;  --y: 504; --w: 150; z-index: 7; }
-.airpods { --x: 201; --y: 537; --w: 85;  z-index: 7; }
+.rhode   { --x: 86;  --y: 504; --w: 150; z-index: 9; }
+.airpods { --x: 201; --y: 537; --w: 85;  z-index: 9; }
 /* Shelf: its plank sits under the pinboard's bottom right corner (plank x 603-1030, top edge y 679), the two books standing on it */
-.shelf-home { --x: 603; --y: 514; --w: 440; aspect-ratio: 2106 / 1362; z-index: 6; }
+.shelf-home { --x: 603; --y: 514; --w: 440; aspect-ratio: 2106 / 1362; z-index: 8; }
 .shelf-home > img { width: 100%; height: auto; display: block; pointer-events: none; user-select: none; -webkit-user-drag: none; }
 .shelf-home .felt  { left: 48.5%; top: 11.0%; width: 6.7%; height: 47.4%; }
 .shelf-home .story { left: 55.4%; top: 2.2%;  width: 3.0%; height: 56.2%; }
 /* Pen: lies tilted across the bottom-right corner of the board, half on it and half off. On hover it tilts further and grows a little, springing back when the mouse leaves. */
-.pen { --x: 886; --y: 560; --w: 13.5; aspect-ratio: 34 / 340; z-index: 6; cursor: pointer; transform-origin: 50% 50%;
+.pen { --x: 886; --y: 560; --w: 13.5; aspect-ratio: 34 / 340; z-index: 8; cursor: pointer; transform-origin: 50% 50%;
   transform: rotate(24deg); filter: drop-shadow(2px 5px 5px rgba(0,0,0,.28));
   transition: transform .6s cubic-bezier(.34, 1.56, .64, 1); }
 .pen svg { display: block; width: 100%; height: 100%; }
@@ -243,7 +247,7 @@ img { max-width: 100%; vertical-align: middle; display: inline-block; border: 0;
 .lamp-on .about-title, .lamp-on .about-text { color: #fffbf5; }
 
 /* ---------- Record player (top right edge of the board) ---------- */
-.player { --x: 800; --y: 108; --w: 170; aspect-ratio: 400 / 420; z-index: 6; user-select: none; }
+.player { --x: 800; --y: 108; --w: 170; aspect-ratio: 400 / 420; z-index: 8; user-select: none; }
 .player-svg { display: block; width: 100%; height: 100%; overflow: visible; cursor: pointer; }
 .disc { transform-origin: 190px 230px; animation: spin 3.2s linear infinite; animation-play-state: paused; }
 .arm { transform-origin: 340px 46px; transform: rotate(-20deg); transition: transform .9s cubic-bezier(.45, 0, .2, 1); }
