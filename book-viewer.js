@@ -2,7 +2,7 @@
 
   var BOOKS = {
     felt:  { ar: .75,  ring: true, strip: false, duplex: true,
-      backs: [],  pages: ['p01','p02','p03','p04','p05','p06','p07','p08','p09','p10','p11','p12','p13','p14','p15','p16'].map(function (p) { return 'book/pages/' + p + '.jpg?v=5'; }) },
+      backs: [],  pages: ['p01','p02','p03','p04','p05','p06','p07','p08','p09','p10','p11','p12','p13','p14','p15','p16'].map(function (p) { return 'book/pages/' + p + '.jpg?v=6'; }) },
     /* the storybook is printed on both sides of every leaf: leaf i = page 2i+1 (front) and page 2i+2 (back), so pages 2-3, 4-5 ... read as spreads */
     story: { ar: .707, ring: false, strip: false, duplex: true, backs: [],
       pages: ['01','02','03','04','05','06','07','08','09','10','11','12','13','14','15','16','17','18'].map(function (p) { return 'book/story/s-' + p + '.jpg'; }) }
