@@ -114,7 +114,7 @@ document.documentElement.addEventListener('pointerleave', () => cursor.classList
     }
     // leaving the playground for the footer ("contact me"): the footer was hidden while the posters were open, so scroll to it now
     if (!open && wasOpen && location.hash === '#connect') {
-      $('connect').scrollIntoView({ behavior: 'smooth', block: 'end' });
+      $('connect').scrollIntoView(); // same jump as the front page's "contact me"
     }
   }
   addEventListener('hashchange', show);
