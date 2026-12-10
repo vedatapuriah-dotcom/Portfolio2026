@@ -48,7 +48,7 @@
       var p = narrow ? s.d.narrow : s.d.wide;
       s.sc = (p.w * cardW) / s.w;
       if (first || s.fx === 0) { s.fx = p.fx; s.fy = p.fy; }
-      s.x = M + s.fx * cardW; s.y = M + s.fy * cardH; s.dirty = true;
+      s.x = M + s.fx * cardW; s.y = M + s.fy * cardH; clampIn(s); s.dirty = true;
     });
   }
   window.addEventListener('resize', function () { layout(false); kick(); });
@@ -56,6 +56,14 @@
   function baseM(s) { return new DOMMatrix().translate(s.x, s.y).rotate(s.rot).scale(s.sc).translate(-s.w / 2, -s.h / 2); }
   function toLocal(s, px, py) { var p = baseM(s).inverse().transformPoint(new DOMPoint(px, py)); return { x: p.x, y: p.y }; }
   function alphaAt(s, l) { var x = l.x | 0, y = l.y | 0; if (l.x < 0 || l.y < 0 || x >= s.w || y >= s.h) return 0; return s.alpha[(y * s.w + x) * 4 + 3]; }
+
+  function clampIn(s) { // keep the whole sticker inside the card
+    var a = Math.abs(s.rot) * Math.PI / 180, hw = s.sc * (s.w * Math.cos(a) + s.h * Math.sin(a)) / 2, hh = s.sc * (s.w * Math.sin(a) + s.h * Math.cos(a)) / 2, hit = false;
+    var x0 = M + hw, x1 = M + cardW - hw, y0 = M + hh, y1 = M + cardH - hh;
+    if (s.x < x0) { s.x = x0; hit = 'x'; } else if (s.x > x1) { s.x = x1; hit = 'x'; }
+    if (s.y < y0) { s.y = y0; hit = hit || 'y'; } else if (s.y > y1) { s.y = y1; hit = hit || 'y'; }
+    return hit;
+  }
 
   function finish(s) { // gloss: a soft streak that slides with the tilt and position
     var w = s.w, h = s.h, f = s.F.getContext('2d'); f.clearRect(0, 0, w, h); f.drawImage(s.S, 0, 0);
@@ -97,9 +105,8 @@
     if (!s.down) {
       if (Math.abs(s.vx) + Math.abs(s.vy) > .05) {
         s.x += s.vx; s.y += s.vy; s.vx *= .93; s.vy *= .93; moving = true;
-        var mgx = Math.min(s.w, s.h) * s.sc * .3;
-        if (s.x < mgx) { s.x = mgx; s.vx = Math.abs(s.vx) * .6; } if (s.x > CW - mgx) { s.x = CW - mgx; s.vx = -Math.abs(s.vx) * .6; }
-        if (s.y < mgx) { s.y = mgx; s.vy = Math.abs(s.vy) * .6; } if (s.y > CH - mgx) { s.y = CH - mgx; s.vy = -Math.abs(s.vy) * .6; }
+        var ox = s.x, oy = s.y; clampIn(s);
+        if (s.x !== ox) s.vx = -s.vx * .6; if (s.y !== oy) s.vy = -s.vy * .6;
         s.fx = (s.x - M) / cardW; s.fy = (s.y - M) / cardH;
       } else { s.vx = s.vy = 0; }
       if (Math.abs(s.rest - s.rot) > .03 || Math.abs(s.vrot) > .01) { s.vrot += (s.rest - s.rot) * .04; s.vrot *= .9; s.rot += s.vrot; moving = true; }
@@ -119,7 +126,10 @@
     var need = any || stickers.some(function (s) { return s.dirty; });
     if (need) {
       ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.clearRect(0, 0, cv.width, cv.height);
+      ctx.save(); var rr = Math.min(cardW, cardH) * .0, x = M * dpr, y = M * dpr, w = cardW * dpr, h = cardH * dpr, r = 1.6 / 100 * cardW * dpr;
+      ctx.beginPath(); ctx.moveTo(x + r, y); ctx.arcTo(x + w, y, x + w, y + h, r); ctx.arcTo(x + w, y + h, x, y + h, r); ctx.arcTo(x, y + h, x, y, r); ctx.arcTo(x, y, x + w, y, r); ctx.closePath(); ctx.clip();
       stickers.forEach(function (s) { if (s.ready) { drawSticker(s); s.dirty = false; } });
+      ctx.restore();
     }
     if (any) raf = requestAnimationFrame(loop);
   }
@@ -154,7 +164,7 @@
     var s = held;
     if (s.mode === 'drag') {
       var dx = p.x - s.last.x, dy = p.y - s.last.y; s.x += dx; s.y += dy; s.vx = dx * .8; s.vy = dy * .8;
-      s.rot = Math.max(-18, Math.min(18, s.rot + dx * .12)); s.last = p; s.fx = (s.x - M) / cardW; s.fy = (s.y - M) / cardH;
+      s.rot = Math.max(-18, Math.min(18, s.rot + dx * .12)); clampIn(s); s.last = p; s.fx = (s.x - M) / cardW; s.fy = (s.y - M) / cardH;
     } else if (s.mode === 'peel') {
       var l = toLocal(s, p.x, p.y), ddx = l.x - s.p0.x, ddy = l.y - s.p0.y, d = Math.hypot(ddx, ddy), maxd = Math.min(s.w, s.h) * .9;
       if (d > maxd) { ddx *= maxd / d; ddy *= maxd / d; d = maxd; }
