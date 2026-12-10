@@ -52,6 +52,8 @@ img { max-width: 100%; vertical-align: middle; display: inline-block; border: 0;
 .mg-note      { --x: 305; --y: 228; --w: 97.6; }
 .mg-chai      { --x: 592; --y: 385; --w: 56; }
 .mg-tokyo     { --x: 440; --y: 555; --w: 58; }
+.mg-miyeon    { --x: 652; --y: 302; --w: 58; }
+.mg-ticket    { --x: 725; --y: 532; --w: 84; }
 .mg { will-change: translate; }  /* the soft shadow is part of each picture, so nothing is redrawn while it moves */
 .bag      { --x: 41;  --y: 444; --w: 337; z-index: 8; cursor: pointer; }
 [data-magnet] { z-index: 4; cursor: grab; touch-action: none; }
