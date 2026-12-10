@@ -25,6 +25,11 @@ const closeAbout = () => { $('about').classList.remove('open'); setTimeout(() =>
 $('about-close').addEventListener('click', (e) => { e.stopPropagation(); closeAbout(); });
 $('about-close-back').addEventListener('click', (e) => { e.stopPropagation(); closeAbout(); });
 $('about-flip').addEventListener('click', () => $('about-flip').classList.toggle('flipped'));   // click the card to flip it
+// the little hint that appears when you hover and wait: "Click to flip" on the front, "Drag the stickers around" on the back
+const aboutFlip = $('about-flip');
+const setAboutHint = () => { aboutFlip.title = aboutFlip.classList.contains('flipped') ? 'Drag the stickers around' : 'Click to flip'; };
+new MutationObserver(setAboutHint).observe(aboutFlip, { attributes: true, attributeFilter: ['class'] });
+setAboutHint();
 document.addEventListener('keydown', (e) => {
   if (e.key === 'Escape') closeAbout();
 });
