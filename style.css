@@ -53,7 +53,7 @@ img { max-width: 100%; vertical-align: middle; display: inline-block; border: 0;
 .mg-chai      { --x: 592; --y: 385; --w: 56; }
 .mg-tokyo     { --x: 440; --y: 555; --w: 58; }
 .mg { will-change: translate; }  /* the soft shadow is part of each picture, so nothing is redrawn while it moves */
-.bag      { --x: 41;  --y: 444; --w: 337; z-index: 5; cursor: pointer; }
+.bag      { --x: 41;  --y: 444; --w: 337; z-index: 4; cursor: pointer; }
 [data-magnet] { z-index: 4; cursor: grab; touch-action: none; }
 /* the small magnets slide OVER the big pieces (note, swatch strip, somehow sticker, boarding pass) */
 .mg-pixel, .mg-croissant, .mg-hoh, .mg-cap, .mg-guava, .mg-marine, .mg-candy, .mg-fries, .mg-tokyo { z-index: 5; }
