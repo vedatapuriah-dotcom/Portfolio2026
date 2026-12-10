@@ -15,7 +15,7 @@
 .bv-nav.bv-prev { left: max(10px, 2vw); } .bv-nav.bv-next { right: max(10px, 2vw); }
 
 .bv-stage { --ph: min(76vh, 57vw); --pw: calc(var(--ph) * var(--ar, .8)); position: relative; width: calc(var(--pw) * 2); height: var(--ph);
-  perspective: 4600px; transition: transform .9s cubic-bezier(.5,.05,.2,1); }
+  perspective: 3200px; transition: transform .9s cubic-bezier(.5,.05,.2,1); }
 .bv-stage.bv-closed { transform: translateX(calc(var(--pw) * -.5)); }
 .bv-stage.bv-ended  { transform: translateX(calc(var(--pw) *  .5)); }
 .bv-rest { position: absolute; top: 0; left: 50%; width: var(--pw); height: var(--ph); }
@@ -25,8 +25,11 @@
 .bv-sheets { position: absolute; inset: 0; transform-style: preserve-3d; }
 /* each leaf sits a hair in front of the one under it, so overlapping leaves never fight for the same depth while turning */
 .bv-sheet { position: absolute; top: 0; left: 50%; width: var(--pw); height: var(--ph); transform-origin: 0 50%; transform-style: preserve-3d;
-  transform: translateZ(var(--zu, 0px)) rotateY(0deg); transition: transform 1.2s cubic-bezier(.37,0,.63,1); will-change: transform; }
+  transform: translateZ(var(--zu, 0px)) rotateY(0deg); transition: transform .8s cubic-bezier(.45,0,.25,1); will-change: transform; }
 .bv-sheet.bv-flipped { transform: translateZ(var(--zf, 0px)) rotateY(-180deg); }
+/* hovering a page edge lifts that leaf a little, hinting that it will turn */
+.bv-sheet.bv-peek { transition-duration: .3s; transform: translateZ(var(--zu, 0px)) rotateY(-10deg); }
+.bv-sheet.bv-flipped.bv-peek { transform: translateZ(var(--zf, 0px)) rotateY(-170deg); }
 .bv-face { position: absolute; inset: 0; -webkit-transform: translateZ(0); backface-visibility: hidden; -webkit-backface-visibility: hidden; overflow: hidden; border-radius: 2px 5px 5px 2px;
   box-shadow: 0 3px 12px rgba(0,0,0,.25); background: #1a1714; }
 .bv-face img { width: 100%; height: 100%; object-fit: cover; display: block; }

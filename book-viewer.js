@@ -67,14 +67,18 @@
     count.textContent = pos === 0 ? 'cover' : (pos >= n && n === leaves()) ? 'the end' : book.duplex ? (2 * pos) + ' – ' + (2 * pos + 1) + ' / ' + book.pages.length : (pos + 1) + ' / ' + n;
   }
   var busy = false;
+  function unpeek() { sheets.forEach(function (x) { x.classList.remove('bv-peek'); }); }
+  function peek(d) { if (busy) return; var s = sheets[d > 0 ? pos : pos - 1]; if (s) s.classList.add('bv-peek'); }
+  hitR.addEventListener('pointerenter', function () { peek(1); }); hitR.addEventListener('pointerleave', unpeek);
+  hitL.addEventListener('pointerenter', function () { peek(-1); }); hitL.addEventListener('pointerleave', unpeek);
   function go(d) {
     var n = maxPos(), t = pos + d;
-    if (busy || t < 0 || t > n) return; busy = true;
+    if (busy || t < 0 || t > n) return; busy = true; unpeek();
     var s = sheets[d > 0 ? pos : t];
     s.style.zIndex = 999;                 /* the turning sheet rides above the rest */
     pos = t; sheets.forEach(function (x, i) { x.classList.toggle('bv-flipped', i < pos); });
     ui();
-    setTimeout(function () { layer(); busy = false; }, 1250);
+    setTimeout(function () { layer(); busy = false; }, 850);
   }
   function open(key, el) {
     opener = el; build(key); viewer.classList.add('bv-on');
