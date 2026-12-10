@@ -6,7 +6,7 @@
   <title>Veda's Portfolio</title>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Varela+Round:400">
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Doto:wght@100..900&family=Inter:wght@400;500;600&display=swap">
-  <link rel="stylesheet" href="style.css?v=83">
+  <link rel="stylesheet" href="style.css?v=87">
   <link rel="stylesheet" href="book-viewer.css?v=13">
 </head>
 <body class="home">
@@ -255,7 +255,16 @@
         </div>
         <div class="about-card about-back">
           <button class="about-close" id="about-close-back" aria-label="Close">×</button>
-          <p class="about-text about-sub">When I'm not designing, you'll find me watching a movie or a web series, whether it's sci-fi, rom-com or a thriller.</p>
+          <div class="about-back-copy">
+            <p class="about-text about-sub about-lead">When I'm not designing, you'll probably find me&hellip;</p>
+            <ul class="about-likes">
+              <li>binge-watching sci-fi, rom-coms and thrillers</li>
+              <li>sipping chai on the go</li>
+              <li>pinning things on Pinterest</li>
+              <li>shopping like there's no tomorrow</li>
+            </ul>
+          </div>
+          <canvas class="about-stickers" id="about-stickers" aria-hidden="true"></canvas>
         </div>
       </div>
     </div>
@@ -263,6 +272,7 @@
 
   <script src="script.js?v=10"></script>
   <script src="book-viewer.js?v=15"></script>
+  <script src="about-stickers.js?v=3"></script>
   <script src="record-player.js?v=10"></script>
 </body>
 </html>
