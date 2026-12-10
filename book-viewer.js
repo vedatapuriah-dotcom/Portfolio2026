@@ -1,8 +1,8 @@
 (function () {
 
   var BOOKS = {
-    felt:  { ar: .78,  ring: true, strip: false, duplex: true,
-      backs: ['#5b9bdc','#5b9bdc','#6a2fa0','#6a2fa0','#16130f','#16130f','#26259a','#5b9bdc','#efece6','#b99d78','#efece6','#efece6','#f07a12','#f07a12','#171b44'],  pages: ['p01','p02','p03','p04','p05','p06','p07','p08','p09','p10','p11','p12','p13','p14','p15'].map(function (p) { return 'book/pages/' + p + '.jpg?v=4'; }) },
+    felt:  { ar: .75,  ring: true, strip: false, duplex: true,
+      backs: [],  pages: ['p01','p02','p03','p04','p05','p06','p07','p08','p09','p10','p11','p12','p13','p14','p15','p16'].map(function (p) { return 'book/pages/' + p + '.jpg?v=6'; }) },
     /* the storybook is printed on both sides of every leaf: leaf i = page 2i+1 (front) and page 2i+2 (back), so pages 2-3, 4-5 ... read as spreads */
     story: { ar: .707, ring: false, strip: false, duplex: true, backs: [],
       pages: ['01','02','03','04','05','06','07','08','09','10','11','12','13','14','15','16','17','18'].map(function (p) { return 'book/story/s-' + p + '.jpg'; }) }
@@ -67,14 +67,18 @@
     count.textContent = pos === 0 ? 'cover' : (pos >= n && n === leaves()) ? 'the end' : book.duplex ? (2 * pos) + ' – ' + (2 * pos + 1) + ' / ' + book.pages.length : (pos + 1) + ' / ' + n;
   }
   var busy = false;
+  function unpeek() { sheets.forEach(function (x) { x.classList.remove('bv-peek'); }); }
+  function peek(d) { if (busy) return; var s = sheets[d > 0 ? pos : pos - 1]; if (s) s.classList.add('bv-peek'); }
+  hitR.addEventListener('pointerenter', function () { peek(1); }); hitR.addEventListener('pointerleave', unpeek);
+  hitL.addEventListener('pointerenter', function () { peek(-1); }); hitL.addEventListener('pointerleave', unpeek);
   function go(d) {
     var n = maxPos(), t = pos + d;
-    if (busy || t < 0 || t > n) return; busy = true;
+    if (busy || t < 0 || t > n) return; busy = true; unpeek();
     var s = sheets[d > 0 ? pos : t];
     s.style.zIndex = 999;                 /* the turning sheet rides above the rest */
     pos = t; sheets.forEach(function (x, i) { x.classList.toggle('bv-flipped', i < pos); });
     ui();
-    setTimeout(function () { layer(); busy = false; }, 1250);
+    setTimeout(function () { layer(); busy = false; }, 850);
   }
   function open(key, el) {
     opener = el; build(key); viewer.classList.add('bv-on');

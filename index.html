@@ -6,8 +6,8 @@
   <title>Veda's Portfolio</title>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Varela+Round:400">
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Doto:wght@100..900&family=Inter:wght@400;500;600&display=swap">
-  <link rel="stylesheet" href="style.css?v=86">
-  <link rel="stylesheet" href="book-viewer.css?v=11">
+  <link rel="stylesheet" href="style.css?v=90">
+  <link rel="stylesheet" href="book-viewer.css?v=13">
 </head>
 <body class="home">
 
@@ -182,9 +182,9 @@
     <div class="site-footer-art"><h2 class="footer-title"><a href="#connect"><svg class="footer-arrow" viewBox="0 0 48 24" aria-hidden="true"><path d="M2 12h40M31 3l11 9-11 9" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="square"/></svg> Let's Connect</a></h2></div>
     <nav class="site-footer-links" aria-label="Footer">
       <ul>
-        <li><a href="#" target="_blank" rel="noopener">WhatsApp</a></li>
-        <li><a href="#" target="_blank" rel="noopener">Instagram</a></li>
-        <li><a href="#connect">Contact</a></li>
+        <li><a href="https://wa.me/918356850701" target="_blank" rel="noopener">WhatsApp</a></li>
+        <li><a href="https://ig.me/m/veda.tapuriah" target="_blank" rel="noopener">Instagram</a></li>
+        <li><a href="https://mail.google.com/mail/?view=cm&fs=1&to=vedatapuriah@gmail.com" target="_blank" rel="noopener">Mail</a></li>
       </ul>
       <ul>
         <li><a href="#home">Home</a></li>
@@ -240,8 +240,7 @@
             <img class="about-photo" src="https://cdn.prod.website-files.com/6ad743ab98aa573705da0f26/6ada6c30c47fc91f64c140bb_veda%20polaroid.png" alt="Veda">
             <div class="about-info">
               <h2 class="about-title">I'm Veda Tapuriah, a designer who loves to explore.</h2>
-              <p class="about-text about-sub">I love finding design problems and solving them across branding, type, illustration and web, and I enjoy creating socials for different brands. I love to use colour to add meaning and to create emphasis.</p>
-              <p class="about-text about-sub">I keep trying new mediums until an idea finds its own form.</p>
+              <p class="about-text about-sub">I love finding design problems and solving them across branding, type, illustration and web, and I enjoy creating socials for different brands. I use colour to add meaning and create emphasis, and I keep trying new mediums until an idea finds its own form.</p>
               <h3 class="about-h">Tools</h3>
               <p class="about-text about-sub">Photoshop, Illustrator, Figma, Canva, Affinity, Sketchbook, Claude, ChatGPT and Gemini.</p>
               <h3 class="about-h">Work Experience</h3>
@@ -257,16 +256,24 @@
         </div>
         <div class="about-card about-back">
           <button class="about-close" id="about-close-back" aria-label="Close">×</button>
-          <h2 class="about-title">Veda</h2>
-          <p class="about-text about-sub">When I'm not designing, you'll find me watching a movie or a web series, whether it's sci-fi, rom-com or a thriller.</p>
-          <a class="about-text about-email" href="mailto:vedatapuriah@gmail.com" onclick="event.stopPropagation()">vedatapuriah@gmail.com</a>
+          <div class="about-back-copy">
+            <p class="about-text about-sub about-lead">When I'm not designing, you'll probably find me&hellip;</p>
+            <ul class="about-likes">
+              <li>binge watching sci-fi, rom-coms and thrillers</li>
+              <li>sipping chai on the go</li>
+              <li>pinning things on Pinterest</li>
+              <li>shopping like there's no tomorrow</li>
+            </ul>
+          </div>
+          <canvas class="about-stickers" id="about-stickers" aria-hidden="true"></canvas>
         </div>
       </div>
     </div>
   </div>
 
   <script src="script.js?v=10"></script>
-  <script src="book-viewer.js?v=12"></script>
+  <script src="book-viewer.js?v=15"></script>
+  <script src="about-stickers.js?v=4"></script>
   <script src="record-player.js?v=10"></script>
 </body>
 </html>
