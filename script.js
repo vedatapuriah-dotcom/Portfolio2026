@@ -72,6 +72,21 @@ magnets.forEach((magnet) => {
     });
   }
 });
+// The bag sits in front of every magnet. A magnet follows the pointer while it is over the magnet, so once the pointer slides
+// onto the bag the magnet would stop at the bag's edge. Keep following the same magnet while the pointer is over the bag,
+// so a magnet can be taken in behind the bag and moved around there.
+let heldMagnet = null;
+magnets.forEach((m) => m.addEventListener('pointerenter', () => { heldMagnet = m; }));
+document.addEventListener('pointermove', (e) => {
+  if (!heldMagnet || e.target === heldMagnet) return;
+  if (e.target.closest && e.target.closest('#bag')) {
+    const box = heldMagnet.getBoundingClientRect();
+    const [px, py] = currentPos(heldMagnet);
+    placeMagnet(heldMagnet, px + e.clientX - (box.left + box.width / 2), py + e.clientY - (box.top + box.height / 2));
+  } else if (!(e.target.matches && e.target.matches('[data-magnet]'))) {
+    heldMagnet = null;
+  }
+});
 // check them on load and whenever the window changes size, not only while dragging
 const keepMagnetsOnBoard = () => magnets.forEach((m) => placeMagnet(m, ...currentPos(m)));
 window.addEventListener('load', keepMagnetsOnBoard);
