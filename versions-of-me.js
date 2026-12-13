@@ -1,6 +1,6 @@
 // Versions of Me: single-fold flip + slideshow
 (function () {
-  var N = 9, i = 0;
+  var N = 10, i = 0;
   var book = document.getElementById('book'), stage = document.getElementById('stage');
   var layers = [].slice.call(document.querySelectorAll('.layer'));
   var count = document.getElementById('count');
